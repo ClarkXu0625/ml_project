@@ -146,7 +146,49 @@ We span four levels of complexity so that we can *attribute* gains to specific d
 **Question 4: robustness to missing data**
 - At test time, randomly blank out 10–50% of sensor readings, or entire sensors, and measure how much worse each model gets. In real deployments, sensors fail.
 
-## 8. Timeline (adjust to course deadlines)
+## 8. Expected results and deliverables
+
+**What success means:** the goal is **not** to beat the published results. These benchmarks have been tuned by many research groups for years, and the course asks for applying ML to a real-world task and finding insights in the data. Success means a correct, controlled comparison plus clear, evidence-backed findings about *when and why* forecasting models work or fail. A negative result, such as "the road graph barely helps", is still a valid result.
+
+### 8.1 Deliverables
+
+1. **Final report:** the main deliverable, following the course format.
+2. **Oral presentation and defense.**
+3. **Code repository** (not required, but helps the defense):
+   - data loading;
+   - the masked-metric evaluation;
+   - training scripts for every model;
+   - notebooks that regenerate every table and figure.
+4. *(Stretch, only if the analysis is done early)* **An interactive demo:** a map of freeway sensors colored by predicted versus actual speed, with a time slider. For the presentation only; it is not part of the grade.
+
+### 8.2 Expected tables
+
+| Table | Content | Purpose |
+|---|---|---|
+| T1: Dataset statistics | Sensors, edges, time steps, missing rate, congestion share, for each dataset | Describe the data |
+| T2: Reproduction | MAE / RMSE / MAPE at 15, 30 and 60 min for all models, with published numbers alongside where available | Show our pipeline is correct |
+| T3: Graph ablation | Graph WaveNet with the road graph / learned graph / random graph / no graph | Question 1 |
+| T4: Error by condition | MAE during free flow, congestion, congestion starting and congestion clearing, for each model | Question 2 |
+| T5: Missing-data robustness | MAE as 0–50% of sensors are blanked out | Question 4 |
+
+### 8.3 Expected figures
+
+- **F1:** daily and weekly speed patterns, and the share of missing data per sensor (exploratory analysis).
+- **F2:** each model's error versus how far ahead it predicts (15 / 30 / 60 min).
+- **F3:** a **map of error per sensor** on the LA and Bay Area freeway networks.
+- **F4:** error by hour of day, weekday versus weekend, with holidays highlighted.
+- **F5:** forecast versus ground truth during 2–3 congestion events (a good model and a weak model side by side).
+- **F6:** how each model degrades as sensors go missing.
+
+### 8.4 Example findings (format only; the actual numbers depend on the experiments)
+
+- "Graph-based models reduce 60-minute MAE by X% on average, but by Y% at the start of congestion, so the road graph matters most when traffic changes."
+- "STID, which uses no road graph, comes within Z% of Graph WaveNet, so much of the reported gain comes from learning each sensor's own patterns rather than from the graph."
+- "About 10% of sensors account for most of the error, and most of them sit near freeway interchanges."
+- "Model rankings agree between LA and the Bay Area, but errors are higher on METR-LA, partly because of its missing data."
+- **Practical takeaway:** which model a traffic agency should use for each forecast horizon, and which situations remain unreliable.
+
+## 9. Timeline (adjust to course deadlines)
 
 | Week | Heng Sun | Yilin Xu |
 |---|---|---|
@@ -158,7 +200,7 @@ We span four levels of complexity so that we can *attribute* gains to specific d
 | 6 | Optional PEMS04/08 and transfer | Figures and tables |
 | 7 | Final report and presentation (both) | |
 
-## 9. Risks and mitigations
+## 10. Risks and mitigations
 
 | Risk | Mitigation |
 |---|---|
@@ -168,13 +210,13 @@ We span four levels of complexity so that we can *attribute* gains to specific d
 | Too many models for the time we have | Core set: historical average, LightGBM, LSTM, STID, DCRNN, Graph WaveNet. Everything else is a stretch goal. |
 | Datasets are heavily studied | Our contribution is the error analysis and controlled comparison, not a new best score |
 
-## 10. Immediate next steps
+## 11. Immediate next steps
 
 1. [ ] Download `metr-la.h5`, `pems-bay.h5` and the adjacency and location files from the DCRNN repo; confirm the sizes match Section 4.
 2. [ ] Optionally confirm with the instructor that METR-LA / PEMS-BAY (ICLR 2018) are acceptable.
 3. [ ] Choose between BasicTS and LibCity, and confirm it reproduces the published DCRNN / Graph WaveNet numbers on PEMS-BAY.
 4. [ ] Check every citation in Section 3 (authors, title, venue, year) and add them to `proposal_latex/references.bib`.
-5. [ ] Fill in `proposal_latex/main.tex` from Sections 1–7.
+5. [ ] Fill in `proposal_latex/main.tex` from Sections 1–8.
 
 ---
 
