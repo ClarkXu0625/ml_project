@@ -16,55 +16,71 @@ An Error Analysis of Freeway Traffic Forecasting in California}
 \begin{document}
 
 \maketitle
+\vspace{-1.5em}
 
 \section{Overview and Motivation}
-Traffic congestion is costly: in 2019, U.S.\ travelers spent an estimated 8.7 billion extra hours in traffic, at a cost of about \$190 billion~\citep{schrank2021umr}.
-Accurate short-term traffic forecasts, 15 to 60 minutes ahead, are a key input for navigation services, ramp metering, incident response, and congestion pricing.
-Freeway traffic is hard to forecast because it is a \emph{spatiotemporal} signal: a slowdown at one location propagates upstream along the road network, traffic follows strong daily and weekly cycles, and these patterns are disrupted by incidents and holidays.
-Since 2018, many graph neural network (GNN) models have been proposed that use the road network as a graph and report steadily lower average errors~\citep{jiang2022survey}.
-However, recent work shows that much simpler models that ignore the road graph can perform nearly as well~\citep{shao2022stid}, and papers usually report only errors averaged over all sensors and time steps.
-Such averages hide \emph{when} models fail, yet the hardest moments, such as the onset of congestion, are exactly when forecasts matter most to traffic operators.
-In this application project, we apply a range of forecasting models, from simple baselines to GNNs, to real freeway sensor data from Los Angeles and the San Francisco Bay Area.
-Our goal is not to set a new benchmark record, but to answer two practical questions: how much does the road graph actually help, and under which traffic conditions do current models still fail?
+Traffic congestion cost U.S.\ travelers an estimated 8.7 billion hours and \$190 billion in 2019~\citep{schrank2021umr}.
+Short-term traffic forecasts (15--60 minutes ahead) support navigation, ramp metering, and incident response, but are difficult because a slowdown at one sensor propagates upstream along the road network, and daily and weekly cycles are disrupted by incidents and holidays.
+Many graph neural network (GNN) models exploit the road network and report ever lower \emph{average} errors, yet simple graph-free models can perform nearly as well~\citep{shao2022stid}, and averages hide the moments that matter most to operators, such as the onset of congestion.
+In this application project, we apply models ranging from simple baselines to GNNs to real freeway data from Los Angeles and the San Francisco Bay Area to answer two questions: how much does the road graph actually help, and under which traffic conditions do current models still fail?
 
 \section{Related Work}
-Li et al.~\citep{li2018dcrnn} introduced the METR-LA and PEMS-BAY benchmarks together with the Diffusion Convolutional Recurrent Neural Network (DCRNN), which models traffic as a diffusion process on a directed road graph inside a recurrent encoder--decoder.
-Yu et al.~\citep{yu2018stgcn} proposed STGCN, which replaces the recurrent layers with graph convolutions and gated temporal convolutions for faster training.
-Guo et al.~\citep{guo2019astgcn} introduced ASTGCN and the PEMS04/PEMS08 flow datasets, adding spatial and temporal attention and using inputs from the recent hour, the previous day, and the previous week.
-Wu et al.~\citep{wu2019gwnet} proposed Graph WaveNet, which learns an additional adaptive adjacency matrix from data and uses dilated temporal convolutions to capture long sequences.
-Bai et al.~\citep{bai2020agcrn} proposed AGCRN, which learns the graph entirely from data and gives each sensor its own parameters.
-In contrast, Shao et al.~\citep{shao2022stid} showed that STID, a simple multilayer perceptron (MLP) with learned sensor, time-of-day, and day-of-week embeddings and no graph convolution, matches these GNNs on the same benchmarks.
-Similarly, Zeng et al.~\citep{zeng2023dlinear} showed that a simple linear model (DLinear) can outperform complex Transformer-based models on general time-series forecasting.
-Jiang and Luo~\citep{jiang2022survey} survey GNN-based traffic forecasting models and datasets.
-These works mainly compare average errors; our project instead focuses on a controlled comparison of graph-based and graph-free models together with a conditional error analysis.
+Li et al.~\citep{li2018dcrnn} released the METR-LA and PEMS-BAY benchmarks with DCRNN, which models traffic as diffusion on a directed road graph inside a recurrent encoder--decoder.
+STGCN~\citep{yu2018stgcn} replaces recurrence with graph and gated temporal convolutions, ASTGCN~\citep{guo2019astgcn} adds spatial and temporal attention, Graph WaveNet~\citep{wu2019gwnet} learns an additional adaptive adjacency matrix, and AGCRN~\citep{bai2020agcrn} learns the graph entirely from data with sensor-specific parameters.
+In contrast, STID~\citep{shao2022stid}, a multilayer perceptron (MLP) with learned sensor and time embeddings and no graph, matches these GNNs, and DLinear~\citep{zeng2023dlinear} shows that a linear model can beat complex Transformers in general time-series forecasting.
+These works compare average errors only; we add a controlled graph ablation and a conditional error analysis.
 
 \section{Dataset}
-We will use the two standard traffic speed benchmarks released with DCRNN~\citep{li2018dcrnn}, downloaded from the authors' official repository.
-Both record the average vehicle speed (in miles per hour) measured by loop detectors embedded in freeway lanes, aggregated into 5-minute intervals.
-\textbf{PEMS-BAY} contains 325 sensors in the San Francisco Bay Area, collected by the California Department of Transportation (Caltrans) Performance Measurement System (PeMS), from January~1 to May~31, 2017, giving 52,116 time steps and about 16.9 million readings.
-\textbf{METR-LA} contains 207 sensors on Los Angeles County freeways from March~1 to June~30, 2012, giving 34,272 time steps and about 7.1 million readings.
-Missing readings are recorded as zero speed; this is rare in PEMS-BAY but common in METR-LA.
-Each dataset also includes the latitude and longitude of every sensor and a weighted, directed adjacency matrix.
-The weights are computed from the road-network driving distance between sensors with a Gaussian kernel, and weak connections are removed, so two sensors are connected only if they are close along the road.
-As model inputs, each time step provides the speed of every sensor plus the time of day and day of week.
-Before modeling, we will analyze the daily and weekly speed patterns, the amount and location of missing data, how often and where congestion (speeds below roughly 40~mph) occurs, and how correlation between sensors relates to their road distance.
-If time permits, we will also use the PEMS04 and PEMS08 datasets~\citep{guo2019astgcn}, which record traffic flow (vehicle counts) instead of speed, to check whether our findings generalize.
+We use the two standard traffic speed benchmarks released with DCRNN~\citep{li2018dcrnn}, downloaded from the authors' official repository (Table~\ref{tab:data}).
+Both record the average vehicle speed (mph) measured by loop detectors embedded in freeway lanes, aggregated into 5-minute intervals.
+PEMS-BAY comes from the California Department of Transportation (Caltrans) Performance Measurement System (PeMS), and METR-LA from Los Angeles County loop detectors.
+Each dataset is a matrix $X \in \mathbb{R}^{T \times N}$ of $T$ time steps by $N$ sensors, together with each sensor's latitude and longitude and a weighted, directed adjacency matrix $A \in \mathbb{R}^{N \times N}$.
+The weights are computed from the road-network driving distance $d_{ij}$ between sensors as $A_{ij} = \exp(-d_{ij}^2/\sigma^2)$, where $\sigma$ is the standard deviation of all distances, and weights below 0.1 are set to zero.
+$A$ is asymmetric because driving distance depends on direction, so models can tell upstream from downstream sensors.
+Missing readings are stored as zero speed; they are rare in PEMS-BAY but common in METR-LA, where entire sensors are sometimes offline for hours.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lcccccc}
+\hline
+Dataset & Region & Sensors & Edges & Period & Time steps & Readings \\
+\hline
+METR-LA & Los Angeles County & 207 & 1,515 & Mar--Jun 2012 & 34,272 & 7.1M \\
+PEMS-BAY & San Francisco Bay Area & 325 & 2,369 & Jan--May 2017 & 52,116 & 16.9M \\
+\hline
+\end{tabular}
+\caption{Dataset statistics. Both datasets contain 5-minute average speeds.}
+\label{tab:data}
+\end{table}
+\vspace{-1em}
+
+Following DCRNN, we build samples with a sliding window: the input is the past 12 steps (one hour) of all sensors, and the target is the next 12 steps.
+Each time step has three features: speed, time of day (scaled to $[0,1)$), and day of week.
+This yields about 34,000 samples for METR-LA and 52,000 for PEMS-BAY, which we split chronologically into 70\% training, 10\% validation, and 20\% test data; speeds are z-score normalized using training-set statistics only.
+Before modeling, we will quantify the missing data per sensor and over time, plot daily and weekly speed profiles, measure how often, where, and for how long congestion occurs, identify holidays in each period (e.g., Memorial Day), and relate the correlation between sensors to their road distance.
+If time permits, we will also use PEMS04 and PEMS08~\citep{guo2019astgcn}, which record traffic flow (vehicle counts) instead of speed.
 
 \section{Proposed Methodology}
-We will follow the standard experimental protocol of DCRNN~\citep{li2018dcrnn} so that our results are directly comparable with published numbers: each model receives the past 12 time steps (one hour) for all sensors and predicts the next 12 time steps, the data is split chronologically into 70\% training, 10\% validation, and 20\% test data, and speeds are normalized using training-set statistics only.
-We will compare models of increasing complexity.
-The baselines are a historical average (the mean speed at the same time of week in the training data) and the last observed value.
-Next, we train LightGBM~\citep{ke2017lightgbm}, a gradient-boosted decision tree model, on lagged speeds and time features.
-For deep models without a graph, we use a per-sensor LSTM~\citep{hochreiter1997lstm}, DLinear~\citep{zeng2023dlinear}, and STID~\citep{shao2022stid}.
-For graph-based models, we use DCRNN~\citep{li2018dcrnn}, STGCN~\citep{yu2018stgcn}, and Graph WaveNet~\citep{wu2019gwnet}, using their official implementations or a unified open-source benchmarking framework so that all models share identical data processing.
-Following prior work, we evaluate with mean absolute error (MAE), root mean squared error (RMSE), and mean absolute percentage error (MAPE) at horizons of 15, 30, and 60 minutes, excluding missing values, and we report the mean and standard deviation over three random seeds.
+\textbf{Problem.} Given the speeds $X_{t-11:t} \in \mathbb{R}^{12 \times N}$, time features, and the graph $A$, predict $\hat{X}_{t+1:t+12}$.
 
-Beyond average errors, our analysis has four parts.
-First, to measure the value of the road graph, we compare graph-free and graph-based models at each horizon and run Graph WaveNet with the true road graph, only a learned graph, a random graph, and no graph.
-Second, we break down errors by traffic condition (free flow, congestion, and transitions into and out of congestion), by hour of day, by weekday versus weekend and holidays, and by individual sensor, mapping per-sensor errors onto the freeway network.
-Third, we test whether model rankings and failure patterns agree between Los Angeles and the Bay Area.
-Fourth, we measure robustness by randomly removing 10--50\% of sensor readings at test time, since real sensors frequently fail.
-We expect the final result to be a controlled comparison with evidence-based findings about when and why each type of model succeeds or fails, and practical guidance on which models to trust at each horizon.
+\textbf{Models.} We compare four groups of increasing complexity, so that gains can be attributed to specific design choices.
+(1) \emph{Naive baselines}: the historical average (the mean training speed at the same time of week) and the last observed value.
+(2) \emph{Classical ML}: LightGBM~\citep{ke2017lightgbm}, a gradient-boosted tree model, trained on each sensor's 12 lagged speeds and time features; a second variant also receives the mean recent speed of the sensor's graph neighbors, a cheap way to add spatial information.
+(3) \emph{Deep, graph-free}: an LSTM~\citep{hochreiter1997lstm} shared across sensors, DLinear~\citep{zeng2023dlinear}, and STID~\citep{shao2022stid}.
+(4) \emph{Deep, graph-based}: DCRNN~\citep{li2018dcrnn}, STGCN~\citep{yu2018stgcn}, and Graph WaveNet~\citep{wu2019gwnet}.
+Deep models are trained with Adam on masked MAE loss with early stopping on validation MAE, using the hyperparameters recommended by the original authors and their official code or a unified open-source framework, so that all models share identical data processing.
+Each run needs at most about one GPU-hour, well within our two GPUs.
+
+\textbf{Evaluation.} Following prior work, we report MAE, root mean squared error (RMSE), and mean absolute percentage error (MAPE) at 15, 30, and 60 minutes ahead, computing each metric only over non-missing targets, as mean $\pm$ standard deviation over three seeds.
+We first check that our reproduced results for DCRNN and Graph WaveNet match the published numbers.
+
+\textbf{Analysis.} Beyond average errors, we run four analyses.
+(i) \emph{Value of the graph}: we compare groups (3) and (4) at each horizon and retrain Graph WaveNet with the true road graph, only a learned graph, a random graph with the same number of edges, and no graph.
+(ii) \emph{When models fail}: we label each test target as free flow, congested, or a transition into or out of congestion, using thresholds chosen from our exploratory analysis, and report errors per condition, by hour of day, and for weekdays, weekends, and holidays; we also map each sensor's error onto the freeway network and relate it to properties such as speed variability, missing rate, and number of neighbors.
+(iii) \emph{Generalization}: we compare model rankings and failure patterns between Los Angeles and the Bay Area.
+(iv) \emph{Robustness}: at test time, we hide 10--50\% of readings, either at random or as whole-sensor outages, and measure how quickly each model degrades.
+We expect evidence-based findings on when and why each model type fails, and guidance on which models to trust at each horizon.
 
 \section*{Acknowledgments}
 We used Claude (Anthropic), through the Claude Code tool, to brainstorm candidate project topics, search for and compare publicly available datasets, draft the project plan, and help draft and format this proposal in \LaTeX{}.
