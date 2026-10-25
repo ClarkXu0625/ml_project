@@ -20,15 +20,23 @@ An Error Analysis of Freeway Traffic Forecasting in California}
 
 \section{Overview and Motivation}
 Imagine leaving to pick up a friend, expecting an easy twenty-minute drive. Halfway there, traffic slows to a crawl, and the arrival time on your navigation app keeps getting pushed back. In moments like this, we want to know not just what traffic looks like now, but what it will look like by the time we reach the next stretch of road.
+These delays add up: in 2019, congestion cost U.S.\ travelers an estimated 8.7 billion hours and \$190 billion~\citep{schrank2021umr}.
+Short-term traffic forecasts are a core input to intelligent transportation systems, including signal and ramp control, route guidance, and incident management~\citep{vlahogianni2014shortterm}, and better forecasts translate directly into better decisions: Google Maps reported that a GNN-based travel-time model reduced poor arrival-time estimates by more than 40\% in cities such as Sydney~\citep{derrowpinion2021eta}.
 
 Predicting traffic 15--60 minutes ahead is challenging. Congestion spreads across connected roads, and familiar commuting patterns can change unexpectedly because of accidents, holidays, or other disruptions. Graph neural networks (GNNs) use road connections to model these interactions, but simpler models that do not use a road graph can perform nearly as well~\citep{shao2022spatialtemporalidentitysimpleeffective}. Moreover, a model with low average error may still miss the onset of a traffic jam, precisely when an accurate forecast would be most useful.
 
 In this application project, we compare simple baselines and GNNs using real freeway data from Los Angeles and the San Francisco Bay Area. We ask two questions: how much does the road graph actually help, and under which traffic conditions do current models still fail?
 
 \section{Related Work}
-Li et al.~\citep{li2018dcrnn} released the METR-LA and PEMS-BAY benchmarks with DCRNN, which models traffic as diffusion on a directed road graph inside a recurrent encoder--decoder.
-STGCN~\citep{yu2018stgcn} replaces recurrence with graph and gated temporal convolutions, ASTGCN~\citep{guo2019astgcn} adds spatial and temporal attention, Graph WaveNet~\citep{wu2019gwnet} learns an additional adaptive adjacency matrix, and AGCRN~\citep{bai2020agcrn} learns the graph entirely from data with sensor-specific parameters.
-In contrast, STID~\citep{shao2022spatialtemporalidentitysimpleeffective}, a multilayer perceptron (MLP) with learned sensor and time embeddings and no graph, matches these GNNs, and DLinear~\citep{zeng2023dlinear} shows that a linear model can beat complex Transformers in general time-series forecasting.
+Traffic forecasting models differ mainly in two choices: how information is passed between sensors (the spatial part) and how the history of each sensor is summarized (the temporal part).
+Li et al.~\citep{li2018dcrnn} released the METR-LA and PEMS-BAY benchmarks with DCRNN, which treats congestion as \emph{diffusion}: each sensor aggregates information from sensors several hops away along the directed road graph, separately in the downstream and upstream directions, so the model captures that a jam spreads backward against the direction of travel.
+DCRNN embeds this graph operation in a recurrent encoder--decoder, which reads the past hour one step at a time and then generates the future one step at a time.
+STGCN~\citep{yu2018stgcn} keeps a fixed road graph but replaces recurrence with \emph{gated temporal convolutions}, filters that slide over a short window of time steps while a learned gate decides which local temporal patterns (such as a sudden drop in speed) to pass on; this processes all time steps in parallel and trains much faster, but sees only a fixed-length window.
+ASTGCN~\citep{guo2019astgcn} adds spatial and temporal \emph{attention}, so the influence between two sensors or two time steps is recomputed from the current input instead of being fixed by road distance, allowing, for example, upstream sensors to matter more during congestion.
+Graph WaveNet~\citep{wu2019gwnet} learns an \emph{adaptive adjacency matrix} from sensor embeddings in addition to the road graph, which can capture dependencies that the distance-based graph misses, such as two distant sensors on the same commuting route, and uses dilated convolutions to cover long histories with few layers.
+AGCRN~\citep{bai2020agcrn} goes further and learns the graph entirely from data, while giving each sensor its own parameters to model location-specific patterns.
+In contrast, STID~\citep{shao2022spatialtemporalidentitysimpleeffective} uses no graph at all: a multilayer perceptron (MLP) with learned embeddings for each sensor, time of day, and day of week matches these GNNs, suggesting that much of their gain comes from distinguishing sensors and times rather than from the road graph.
+Similarly, DLinear~\citep{zeng2023dlinear} shows that a linear model can beat complex Transformers in general time-series forecasting.
 These works compare average errors only; we add a controlled graph ablation and a conditional error analysis.
 
 \section{Dataset}
@@ -75,13 +83,33 @@ If time permits, we will extend the analysis to the traffic flow benchmarks PEMS
 
 Given the previous 12 traffic observations $X_{t-11:t} \in \mathbb{R}^{12 \times N}$ and temporal features, our goal is to predict traffic speed for the next 12 time steps. We compare models with different levels of complexity and use of spatial information to determine whether explicitly modeling the road network improves forecasting.
 
-We first use two simple baselines: the last observed speed and the historical average speed for the same time of week. For classical machine learning, we train LightGBM~\citep{ke2017lightgbm} using each sensor's previous 12 speed measurements and temporal features. We also evaluate a spatial variant that includes the recent speed of neighboring sensors, providing a simple way to test the value of spatial information without using a graph neural network.
+We first use two simple baselines: the last observed speed and the historical average speed for the same time of week.
+For classical machine learning, Li et al.~\citep{li2018dcrnn} already report ARIMA, vector autoregression (VAR), and support vector regression (SVR) on both datasets, so we reuse those published numbers rather than re-running them.
+We add LightGBM~\citep{ke2017lightgbm}, a gradient-boosted decision tree model, because it is a standard strong learner for tabular features: it captures nonlinear interactions (e.g., a speed drop matters more at 8\,a.m.\ than at 3\,a.m.), needs little feature scaling, and trains in minutes on the 7--17 million (sensor, time) rows of our data, which is impractical for kernel methods such as SVR.
+We train two LightGBM versions with the same settings: a \emph{temporal} version that sees only each sensor's previous 12 speeds and time features, and a \emph{spatial} version that additionally receives the recent speeds of the sensor's upstream and downstream neighbors in the road graph.
+The difference between the two isolates the value of spatial information without any neural network.
 
-For deep graph-free models, we evaluate a shared LSTM~\citep{hochreiter1997lstm}, DLinear~\citep{zeng2023dlinear}, and STID~\citep{shao2022stid}. We compare these with three graph-based models: DCRNN~\citep{li2018dcrnn}, STGCN~\citep{yu2018stgcn}, and Graph WaveNet~\citep{wu2019gwnet}. Deep models will be trained using Adam and masked MAE loss with early stopping. All models will use the same data splits and preprocessing pipeline.
+For deep graph-free models, we evaluate a shared LSTM~\citep{hochreiter1997lstm}, DLinear~\citep{zeng2023dlinear}, and STID~\citep{shao2022spatialtemporalidentitysimpleeffective}. We compare these with three graph-based models: DCRNN~\citep{li2018dcrnn}, STGCN~\citep{yu2018stgcn}, and Graph WaveNet~\citep{wu2019gwnet}. Deep models will be trained using Adam and masked MAE loss with early stopping. All models will use the same data splits and preprocessing pipeline.
 
-We evaluate the models using MAE, RMSE, and MAPE at prediction horizons of 15, 30, and 60 minutes, excluding missing targets. Neural model results will be reported as mean and standard deviation across three random seeds.
+Every model outputs the full next hour at once, i.e., 12 predictions spaced 5 minutes apart (5, 10, \dots, 60 minutes ahead).
+Following prior work, we report MAE, RMSE, and MAPE on three of these 12 outputs, the 3rd, 6th, and 12th steps (15, 30, and 60 minutes ahead), to show how accuracy decays with the horizon, as well as the average over all 12 steps; missing targets are excluded.
+Neural model results will be reported as mean and standard deviation across three random seeds.
 
-Beyond average performance, we analyze when graph information is useful and when different models fail. We compare graph-free and graph-based models and perform a Graph WaveNet ablation using the true road graph, a learned graph, a random graph, and no graph. We then compare errors across free-flow, congested, and congestion-transition periods and across different times and days. Finally, we compare patterns between METR-LA and PEMS-BAY and test robustness by masking 10--50\% of input observations, including random missing values and whole-sensor outages.
+\textbf{Question 1: does the road graph help?}
+We answer this at two levels.
+First, we compare different architectures, graph-free versus graph-based; this reflects what a practitioner would choose, but the models differ in more than the graph.
+Second, to isolate the graph itself, we run a controlled ablation within a single model, Graph WaveNet, which natively supports both a fixed and a learned graph: we keep its architecture, hyperparameters, and training fixed and change only the graph it receives, using (a) only the road graph, (b) only the learned adaptive graph, (c) both (the original model), (d) a random graph with the same number of edges, and (e) no graph, where each sensor uses only its own history.
+If (a) clearly beats (d) and (e), the road topology itself carries useful information; if (d) performs about as well as (a), the gains come from extra parameters rather than from the road structure.
+
+\textbf{Question 2: when do models fail?}
+Traffic conditions are not pre-fixed clock periods; they are labeled from the observed speeds, separately for each sensor and target time.
+For each sensor, we estimate a free-flow speed $v^{\text{ff}}$ as the 85th percentile of its training-set speeds; a target is \emph{congested} if its speed is below $0.6\,v^{\text{ff}}$ and \emph{free-flow} if it is above $0.8\,v^{\text{ff}}$.
+A target is a \emph{congestion onset} if it is congested while the last observed input speed was free-flow, and a \emph{recovery} in the reverse case; these transitions are exactly the moments a model cannot predict by copying recent speeds.
+The thresholds are chosen on training data only, and we will check that our conclusions hold under nearby values (e.g., 0.5--0.7).
+Separately, we group errors by fixed calendar categories: hour of day, weekday versus weekend, and holidays.
+Comparing each model's error across these groups answers Question 2 directly: it shows where errors concentrate (we expect onsets to be far harder than free flow) and whether the advantage of graph models is concentrated in those hard cases, which an average error would hide.
+
+Finally, we compare patterns between METR-LA and PEMS-BAY and test robustness by masking 10--50\% of input observations, including random missing values and whole-sensor outages.
 
 \section*{Acknowledgments}
 We used Claude Code, to brainstorm candidate project topics, search for and compare publicly available datasets, draft the project plan, and help draft and format this proposal in LaTeX.
