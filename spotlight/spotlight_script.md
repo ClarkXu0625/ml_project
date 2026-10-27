@@ -74,8 +74,6 @@ The second question we want to answer is: when do models fail?
 
 We label each moment as free flow, congested, a jam starting, or a jam clearing, and compare errors in each.
 
-We also check time of day, city, and missing sensors.
-
 ### 7. Close (1:43–1:52)
 
 *Point to: the bottom banner*
