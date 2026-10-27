@@ -1,57 +1,104 @@
-# Spotlight Script: When Do Graph Neural Networks Actually Help?
+# Spotlight Script
 
-**Slide:** `Spotlight_v2.pptx`, one slide that auto-advances at **2:00** (the script for the earlier slide is in `spotlight_script_v1.md`)
-**Length:** 252 words, about **1:50** (1:50 at a calm 145 words per minute with pauses, 1:47 at 150), leaving a buffer before the 2:00 cut
-**Speakers:** Speaker 1 covers the problem and the data; Speaker 2 covers the method and the close. One person can also read the whole script. Handing over costs 2–3 seconds, which the timestamps already include.
+**Slide:** Spotlight_v2.pptx (it moves on by itself at 2:00)
+**Length:** 251 words, about 1:50
+**Speakers:** Speaker 1 covers the problem and the data. Speaker 2 covers the method and the close.
 
-Bold words get stress. `[ ]` marks where on the slide the audience should look; you can't touch the computer, so point or gesture. `/` is a short pause. The talk follows the slide from the top left to the bottom banner.
+How to use: read one line at a time and take a short breath between lines. The line in italics says where to point on the slide.
 
 ---
 
 ## Speaker 1
 
-**0:00 – 0:16 · The hook** `[Why it matters: $190B]`
+### 1. Hook (0:00–0:12)
 
-> Hi, we're Heng Sun and Yilin Xu. / Picture an easy **twenty-minute drive** where, halfway there, the road turns red. Congestion like that cost Americans **190 billion dollars** in 2019. We want to forecast it **before** it happens.
+*Point to: the $190B number*
 
-**0:16 – 0:34 · The gap** `[freeway sketch, then the STID line above it]`
+Hi, we're Heng Sun and Yilin Xu.
 
-> Forecasting is hard because jams **move**: congestion spreads **backward**, sensor by sensor. / Graph neural networks capture this by linking sensors. Yet STID, a model with **no graph**, matches them on average, / and averages hide what matters most: **when a jam starts**.
+Imagine a twenty-minute drive, and halfway there, the road turns red.
 
-**0:34 – 0:52 · Data and task** `[Data & task: dataset cards, feature row, then the timeline]`
+In 2019, jams like this cost Americans 190 billion dollars.
 
-> We use two benchmarks, **METR-LA** in Los Angeles and **PEMS-BAY** in the Bay Area: five-minute **speeds** from over 500 sensors, plus the **time**, their **locations**, and a **road graph**. Each model sees the **past hour** and predicts the **next**, on a time-ordered split.
+### 2. The problem (0:12–0:31)
 
-## Speaker 2
+*Point to: the freeway sketch, then the STID line*
 
-**0:54 – 1:11 · Models and metrics** `[Method card: Models column, then Metrics]`
+Predicting them is hard, because jams spread backward, sensor by sensor.
 
-> We compare three groups: **baselines** like LightGBM, with and without neighbor speeds; **graph-free** models like STID; and **graph neural networks** like DCRNN and Graph WaveNet. / We score them with **MAE, RMSE and MAPE** at **15, 30 and 60 minutes**.
+Graph neural networks model this by linking nearby sensors.
 
-**1:11 – 1:24 · Q1: does the graph help?** `[Evaluation: Q1 and its pills]`
+But STID, a model with no graph, does just as well on average.
 
-> Question one: / **does the graph help?** Inside Graph WaveNet, we swap **only the graph**: road, learned, both, random, or none. If **random** does just as well, the road isn't what's helping.
+And averages hide what matters most: when a jam starts.
 
-**1:24 – 1:40 · Q2: when do models fail?** `[Evaluation: Q2, trace the curve down and back up]`
+### 3. Data and task (0:31–0:50)
 
-> Question two: / **when do models fail?** We label each moment as free flow, congested, or a jam's **onset** or **recovery**, relative to each sensor's normal speed, and compare errors across these, plus time, city, and **missing sensors**.
+*Point to: Data & task (datasets, features, then the timeline)*
 
-**1:40 – 1:50 · Close** `[bottom banner]`
+Our data is METR-LA from Los Angeles and PEMS-BAY from the Bay Area.
 
-> Prior work compares models mainly by **average** error. / We add these two tests to show **when, and why, the graph actually helps**. Thank you.
+Over 500 sensors report their speed every five minutes.
+
+We also have the time, sensor locations, and a road graph.
+
+Each model sees the past hour and predicts the next hour.
 
 ---
 
-## If rehearsal runs long, cut these (about 8 s saved)
+## Speaker 2
 
-1. *"We want to forecast it before it happens."* (hook)
-2. *"If random does just as well, the road isn't what's helping."* (Q1)
+### 4. Models and metrics (0:53–1:08)
 
-If you're still over time, slow down instead of cutting more. Rushing is what costs presentation-quality points.
+*Point to: Models, then Metrics*
 
-## Pronunciation
+We compare simple baselines like LightGBM, models with no graph like STID, and graph neural networks like DCRNN and Graph WaveNet.
 
-| Term | Say |
+We score them with MAE, RMSE, and MAPE, at 15, 30, and 60 minutes ahead.
+
+### 5. Question one (1:08–1:27)
+
+*Point to: Q1 and the five graph options*
+
+The first question we want to answer is that: does the road map really help?
+
+We train Graph WaveNet with five different graphs: the real road map, a learned graph, both, a random graph, or none.
+
+If the random graph works just as well, the road map isn't what helps.
+
+### 6. Question two (1:27–1:43)
+
+*Point to: the Q2 curve, tracing it down and back up*
+
+The second question we want to answer is: when do models fail?
+
+We label each moment as free flow, congested, a jam starting, or a jam clearing, and compare errors in each.
+
+We also check time of day, city, and missing sensors.
+
+### 7. Close (1:43–1:52)
+
+*Point to: the bottom banner*
+
+Past work mostly compares models by average error.
+
+Our two tests show when, and why, the graph really helps.
+
+Thank you.
+
+---
+
+## If you run long
+
+Skip this line (saves about 5 seconds):
+
+- "We also check time of day, city, and missing sensors." (part 6)
+
+Don't cut the last line of part 5. It's the point of question one.
+
+## How to say the names
+
+| Written | Say |
 |---|---|
 | METR-LA | "metro L-A" |
 | PEMS-BAY | "pems bay" |
@@ -59,12 +106,11 @@ If you're still over time, slow down instead of cutting more. Rushing is what co
 | LightGBM | "light G-B-M" |
 | DCRNN | "D-C-R-N-N" |
 | Graph WaveNet | "graph wave-net" |
-| MAE / RMSE / MAPE | "M-A-E", "R-M-S-E", "mape" |
+| MAE, RMSE, MAPE | "M-A-E", "R-M-S-E", "mape" |
 
-## Rehearsal checklist
+## Before presenting
 
-- Time three full run-throughs with a stopwatch. If any run goes past **1:52**, use the cuts above.
-- Practise the handoff at about 0:52, so Speaker 2 starts the moment Speaker 1 finishes "time-ordered split."
-- Say numbers slowly: "190 billion dollars," "15, 30 and 60 minutes."
-- Look at the audience, not the screen. Glance at the slide only when pointing to a section.
-- The slide advances at 2:00 no matter what, so make the closing line the part you never skip.
+- Time three full run-throughs. If any goes past 1:52, skip the line above.
+- Practise the handoff: Speaker 2 starts right after "predicts the next hour."
+- Say the numbers slowly: "190 billion dollars" and "15, 30, and 60 minutes."
+- Never skip the close. The slide moves on at 2:00 no matter what.
