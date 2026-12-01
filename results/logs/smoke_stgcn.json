@@ -1,0 +1,113 @@
+{
+  "args": {
+    "dataset": "metr-la",
+    "model": "stgcn",
+    "seed": 1,
+    "epochs": 1,
+    "batch_size": 64,
+    "lr": 0.001,
+    "weight_decay": 0.0,
+    "patience": 10,
+    "grad_clip": 5.0,
+    "graph_mode": null,
+    "tag": "smoke_stgcn",
+    "save_preds": false,
+    "amp": 1,
+    "device": "cuda",
+    "limit_train_batches": 3,
+    "max_eval_batches": 2,
+    "num_threads": 8
+  },
+  "model_kwargs": {
+    "channels": [
+      64,
+      64
+    ],
+    "kernel_size": 3,
+    "cheb_k": 3,
+    "dropout": 0.1
+  },
+  "params": 133196,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.7368828058242798,
+      "val_mae": 9.714520553455667,
+      "val_rmse": 15.616219246684272,
+      "lr": 0.001,
+      "seconds": 0.7852382659912109
+    }
+  ],
+  "best_epoch": 1,
+  "val_mae": 9.714520553455667,
+  "test": {
+    "metrics": {
+      "mae": 8.195965026590368,
+      "rmse": 13.115491860749977,
+      "mape": 27.52422619734326,
+      "accuracy": 85.81079902089287,
+      "n": 14955041,
+      "mean_target": 57.76199124008819
+    },
+    "per_horizon": [
+      {
+        "mae": 7.180400247781985,
+        "rmse": 10.887466806457464,
+        "mape": 23.24887156870305,
+        "accuracy": 87.5687380408664,
+        "n": 1246273,
+        "mean_target": 57.76083129280651,
+        "horizon": 15,
+        "horizon_idx": 2
+      },
+      {
+        "mae": 10.363304456969331,
+        "rmse": 16.840958917196247,
+        "mape": 35.418714823087576,
+        "accuracy": 82.0585898103879,
+        "n": 1246258,
+        "mean_target": 57.761928117387214,
+        "horizon": 30,
+        "horizon_idx": 5
+      },
+      {
+        "mae": 10.143872883958187,
+        "rmse": 14.11225731006925,
+        "mape": 30.737234724157503,
+        "accuracy": 82.43903192245571,
+        "n": 1246222,
+        "mean_target": 57.763745365094366,
+        "horizon": 60,
+        "horizon_idx": 11
+      }
+    ]
+  },
+  "row": {
+    "dataset": "metr-la",
+    "family": "deep",
+    "model": "stgcn",
+    "graph_mode": "",
+    "seed": 1,
+    "tag": "smoke_stgcn",
+    "params": 133196,
+    "best_epoch": 1,
+    "epochs_run": 1,
+    "train_seconds": 0.8,
+    "val_mae": 9.714520553455667,
+    "val_rmse": 15.616219246684272,
+    "test_mae": 8.195965026590368,
+    "test_rmse": 13.115491860749977,
+    "test_mape": 27.52422619734326,
+    "test_accuracy": 85.81079902089287,
+    "mae_15": 7.180400247781985,
+    "mae_30": 10.363304456969331,
+    "mae_60": 10.143872883958187,
+    "rmse_15": 10.887466806457464,
+    "rmse_30": 16.840958917196247,
+    "rmse_60": 14.11225731006925,
+    "mape_15": 23.24887156870305,
+    "mape_30": 35.418714823087576,
+    "mape_60": 30.737234724157503,
+    "n_test": 14955041
+  }
+}

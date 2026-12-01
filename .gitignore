@@ -1,12 +1,36 @@
-# LaTeX build files
-*.aux
-*.bbl
-*.blg
-*.fdb_latexmk
-*.fls
-*.log
-*.out
-*.synctex.gz
-*.toc
-.vscode/
-.omc/
+# ---------------------------------------------------------------------------
+# Python / editor noise
+# ---------------------------------------------------------------------------
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+torchinductor_*/
+*.lock
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------------------------------------------------------------------------
+# Data: ~167 MB raw + 30 MB processed cache.
+# Get it back with `python code/get_data.py` then `python code/preprocess.py`.
+# ---------------------------------------------------------------------------
+data/raw/
+data/processed/
+
+# ---------------------------------------------------------------------------
+# Artefacts that can be regenerated: checkpoints (23 MB) and per-seed test
+# predictions (2.1 GB).  Figures, tables and per-run logs ARE tracked.
+# ---------------------------------------------------------------------------
+results/ckpt/
+results/preds/
+results/logs/*.out.txt
+
+# ---------------------------------------------------------------------------
+# Course material written by the instructor -- do not redistribute.
+# Delete these two lines if your repo is private and you want the briefs.
+# ---------------------------------------------------------------------------
+/Proposal.pdf
+/Spotlight.pdf
+Spotlight演示/
