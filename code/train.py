@@ -31,7 +31,10 @@ from models import build_model
 MODEL_DEFAULTS = {
     "lstm": dict(hidden=64, num_layers=2, dropout=0.1),
     "dlinear": dict(kernel_size=3),
-    "stid": dict(embed_dim=32, num_blocks=2, dropout=0.1),
+    # published STID: 4 x 32-d embeddings concatenated, 3 MLP layers, dropout 0.15
+    "stid": dict(embed_dim=32, num_blocks=3, dropout=0.15, fusion="concat", expansion=1),
+    # the compact variant used in the first study (embeddings summed, 32-d, 2 blocks)
+    "stid_compact": dict(embed_dim=32, num_blocks=2, dropout=0.1, fusion="add", expansion=2),
     "gwn": dict(residual_channels=32, dilation_channels=32, skip_channels=64,
                 end_channels=128, kernel_size=2, blocks=4, layers=2, dropout=0.3),
     "stgcn": dict(channels=(64, 64), kernel_size=3, cheb_k=3, dropout=0.1),
@@ -50,7 +53,11 @@ def parse_args(argv=None):
     p.add_argument("--weight-decay", type=float, default=0.0)
     p.add_argument("--patience", type=int, default=10)
     p.add_argument("--grad-clip", type=float, default=5.0)
-    p.add_argument("--graph-mode", default=None, help="for gwn: road/learned/both/random/none")
+    p.add_argument("--graph-mode", default=None,
+                   help="for gwn: road/learned/both/random/random_matched/none")
+    p.add_argument("--train-mask-max", type=float, default=0.0,
+                   help="input-masking augmentation: each training sample is corrupted with "
+                        "p ~ U(0, max), as random dropout or whole-sensor outage (50/50); 0 = off")
     p.add_argument("--tag", default=None)
     p.add_argument("--save-preds", action="store_true")
     p.add_argument("--amp", type=int, default=1)
@@ -65,12 +72,36 @@ def masked_l1(pred, target, mask):
     return (torch.abs(pred - target) * mask).sum() / mask.sum().clamp_min(1.0)
 
 
+def mask_augment(x: torch.Tensor, p_max: float, gen: torch.Generator) -> torch.Tensor:
+    """Simulate missing inputs on a training batch (same corruption as robustness.py).
+
+    Per sample: a rate p ~ U(0, p_max) and a mode, random (each sensor-step dropped
+    independently) or outage (each sensor dropped for the whole input window), with
+    equal probability. Dropped entries get speed 0 (the training mean in scaled
+    space) and mask 0, which is how naturally missing readings are encoded.
+    Targets are untouched.
+    """
+    b, t, n, _ = x.shape
+    dev = x.device
+    p = torch.rand(b, 1, 1, device=dev, generator=gen) * p_max
+    outage = torch.rand(b, 1, 1, device=dev, generator=gen) < 0.5
+    u_rand = torch.rand(b, t, n, device=dev, generator=gen)
+    u_out = torch.rand(b, 1, n, device=dev, generator=gen).expand(b, t, n)
+    drop = torch.where(outage, u_out, u_rand) < p
+    x = x.clone()
+    x[..., 0] = x[..., 0].masked_fill(drop, 0.0)
+    x[..., 1] = x[..., 1].masked_fill(drop, 0.0)
+    return x
+
+
 def build_tag(args) -> str:
     if args.tag:
         return args.tag
     parts = [args.dataset, args.model]
     if args.graph_mode:
         parts.append(args.graph_mode)
+    if args.train_mask_max > 0:
+        parts.append("mask")
     parts.append(f"s{args.seed}")
     return "_".join(parts)
 
@@ -137,6 +168,9 @@ def train(args) -> dict:
     use_amp = bool(args.amp) and device == "cuda" and args.model != "dcrnn"
 
     ckpt_path = os.path.join(CKPT_DIR, f"{tag}.pt")
+    mask_gen = None
+    if args.train_mask_max > 0:
+        mask_gen = torch.Generator(device=device).manual_seed(args.seed * 7919 + 17)
     history = []
     best_val = math.inf
     best_epoch = -1
@@ -155,6 +189,8 @@ def train(args) -> dict:
             t = batch["t"].to(device, non_blocking=True)
             y = batch["y"].to(device, non_blocking=True)
             ymask = batch["ymask"].to(device, non_blocking=True)
+            if mask_gen is not None:
+                x = mask_augment(x, args.train_mask_max, mask_gen)
             with torch.autocast("cuda", dtype=torch.bfloat16, enabled=use_amp):
                 pred = model(x, t, y)
                 loss = masked_l1(pred.float(), y, ymask)

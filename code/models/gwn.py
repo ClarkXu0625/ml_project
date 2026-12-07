@@ -10,7 +10,11 @@ central ablation of the project:
   road     : only the fixed road-network graph (published default)
   learned  : only the self-learned adaptive adjacency, no road graph at all
   both     : road graph + adaptive adjacency
-  random   : only a fixed random graph with the same edge density as the road graph
+  random   : only a fixed, unweighted random graph whose density is the road graph's
+             density *including* its diagonal (so ~13% more off-diagonal edges)
+  random_matched : only a fixed random graph with exactly the road graph's number of
+             off-diagonal edges, carrying a random permutation of the road graph's
+             edge weights and the road graph's diagonal (follow-up control)
   none     : graph convolution switched off entirely (1x1 conv path)
 """
 from __future__ import annotations
@@ -19,7 +23,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-GRAPH_MODES = ("road", "learned", "both", "random", "none")
+GRAPH_MODES = ("road", "learned", "both", "random", "random_matched", "none")
 
 
 def random_walk_matrix(a: torch.Tensor, self_loops: bool = True) -> torch.Tensor:
@@ -28,6 +32,28 @@ def random_walk_matrix(a: torch.Tensor, self_loops: bool = True) -> torch.Tensor
         a = a + torch.eye(a.size(0), device=a.device, dtype=a.dtype)
     d = a.sum(dim=1, keepdim=True).clamp_min(1e-6)
     return a / d
+
+
+def matched_random_graph(adj: torch.Tensor, seed: int) -> torch.Tensor:
+    """Random graph with the road graph's edge count, weights and diagonal.
+
+    The off-diagonal non-zeros of ``adj`` are moved to uniformly random
+    off-diagonal positions (sampled without replacement) and their weights are
+    shuffled; the diagonal is copied unchanged, so after ``random_walk_matrix``
+    the only difference from the road graph is *where* the edges are.
+    """
+    n = adj.size(0)
+    off = ~torch.eye(n, dtype=torch.bool)
+    weights = adj[off & (adj > 0)]
+    g = torch.Generator().manual_seed(seed)
+    cand = off.flatten().nonzero().squeeze(1)              # flat off-diagonal positions
+    pos = cand[torch.randperm(cand.numel(), generator=g)[:weights.numel()]]
+    w = weights[torch.randperm(weights.numel(), generator=g)]
+    rnd = torch.zeros(n * n, dtype=adj.dtype)
+    rnd[pos] = w
+    rnd = rnd.view(n, n)
+    rnd = rnd + torch.diag(torch.diagonal(adj))
+    return rnd
 
 
 class _DiffusionConv(nn.Module):
@@ -87,6 +113,9 @@ class GraphWaveNet(nn.Module):
             rnd = (torch.rand(num_nodes, num_nodes, generator=g) < density).float()
             rnd = rnd * (1.0 - torch.eye(num_nodes))
             p = random_walk_matrix(rnd, self_loops=True)
+            static = [p, p.t()]
+        elif graph_mode == "random_matched":
+            p = random_walk_matrix(matched_random_graph(adj, seed), self_loops=True)
             static = [p, p.t()]
         if static:
             self.register_buffer("static_supports", torch.stack(static), persistent=False)

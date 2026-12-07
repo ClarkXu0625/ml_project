@@ -54,3 +54,8 @@ Spotlight演示/
 
 # Final report: separate git repo synced with Overleaf (see report/README.md)
 /report/
+
+# Follow-up study (code/run_followup.py): same policy as results/
+results_v2/ckpt/
+results_v2/preds/
+results_v2/logs/*.out.txt

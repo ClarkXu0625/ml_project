@@ -8,11 +8,13 @@ Dropped observations are replaced by the training mean (0 in scaled space) and
 their observed-mask channel is zeroed, which is exactly what the models saw for
 naturally missing readings during training.
 
-Outputs results/tables/robustness.csv
+Outputs <results>/tables/robustness.csv (or --out), one row per
+(dataset, model, seed, mode, level, repeat).
 """
 from __future__ import annotations
 
 import argparse
+import itertools
 import os
 import zlib
 
@@ -25,12 +27,26 @@ from datasets import TrafficData
 from metrics import masked_metrics, per_horizon_metrics
 from models import build_model
 
-DEFAULT_MODELS = {
+# The first study evaluated gwn_road, gwn_none, stid and lstm (seed 1 only).
+# The follow-up evaluates every trained deep model, every seed, and the variants
+# retrained with input-masking augmentation (tag suffix "_mask").
+ALL_MODELS = {
+    "gwn_both": dict(model="gwn", graph_mode="both"),
+    "gwn_learned": dict(model="gwn", graph_mode="learned"),
     "gwn_road": dict(model="gwn", graph_mode="road"),
+    "gwn_random": dict(model="gwn", graph_mode="random"),
+    "gwn_random_matched": dict(model="gwn", graph_mode="random_matched"),
     "gwn_none": dict(model="gwn", graph_mode="none"),
     "stid": dict(model="stid"),
+    "stid_compact": dict(model="stid_compact"),
+    "stgcn": dict(model="stgcn"),
+    "dcrnn": dict(model="dcrnn"),
     "lstm": dict(model="lstm"),
+    "dlinear": dict(model="dlinear"),
 }
+for _name in ("gwn_both", "gwn_road", "gwn_none", "stid", "lstm"):
+    ALL_MODELS[_name + "_mask"] = dict(ALL_MODELS[_name], suffix="mask")
+DEFAULT_MODELS = ALL_MODELS
 LEVELS = (0.1, 0.2, 0.3, 0.4, 0.5)
 REPEATS = 2
 
@@ -39,6 +55,8 @@ def method_tag(dataset: str, spec: dict, seed: int = 1) -> str:
     parts = [dataset, spec["model"]]
     if spec.get("graph_mode"):
         parts.append(spec["graph_mode"])
+    if spec.get("suffix"):
+        parts.append(spec["suffix"])
     parts.append(f"s{seed}")
     return "_".join(parts)
 
@@ -103,16 +121,18 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--datasets", nargs="+", default=["metr-la", "pems-bay"])
     p.add_argument("--models", nargs="+", default=list(DEFAULT_MODELS))
-    p.add_argument("--seed", type=int, default=1, help="which trained seed to evaluate")
-    p.add_argument("--short", action="store_true", help="only gwn/stid, one repeat")
+    p.add_argument("--seeds", nargs="+", type=int, default=[1, 2, 3],
+                   help="which trained seeds to evaluate")
+    p.add_argument("--short", action="store_true", help="one repeat per level")
+    p.add_argument("--out", default="robustness.csv", help="file name inside the tables dir")
     args = p.parse_args()
     device = "cuda" if torch.cuda.is_available() else "cpu"
     rows = []
     for ds in args.datasets:
         data = TrafficData(ds)
-        for name in args.models:
+        for name, seed in itertools.product(args.models, args.seeds):
             spec = DEFAULT_MODELS[name]
-            model, _, tag = load_trained(ds, spec, device, seed=args.seed, data=data)
+            model, _, tag = load_trained(ds, spec, device, seed=seed, data=data)
             if model is None:
                 print(f"[skip] {tag} (no checkpoint)")
                 continue
@@ -125,13 +145,17 @@ def main():
                         # (and therefore the table) irreproducible.
                         rng = np.random.default_rng(zlib.crc32(f"{mode}|{level}|{rep}".encode()))
                         m = evaluate_corrupted(model, data, device, mode, level, rng)
-                        row = {"dataset": ds, "model": name, "mode": mode,
+                        row = {"dataset": ds, "model": name, "seed": seed, "mode": mode,
                                "level": level, "repeat": rep, **m}
                         rows.append(row)
-                        print(f"[{ds}] {name:8s} {mode:6s} p={level:.1f} rep{rep} "
+                        print(f"[{ds}] {name:8s} s{seed} {mode:6s} p={level:.1f} rep{rep} "
                               f"mae={m['mae']:.4f} mae60={m['mae_60']:.4f}", flush=True)
+    if not rows:
+        # never overwrite an existing table with nothing (e.g. run without
+        # TRAFFIC_RESULTS on a machine whose results/ckpt is empty)
+        raise SystemExit("no checkpoints found -- nothing written")
     df = pd.DataFrame(rows)
-    out = os.path.join(TABLE_DIR, "robustness.csv")
+    out = os.path.join(TABLE_DIR, args.out)
     df.to_csv(out, index=False)  # overwrite: idempotent rerun
     print(f"wrote {len(df)} rows -> {out}")
 

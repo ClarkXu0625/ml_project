@@ -21,7 +21,7 @@ def build_model(name: str, num_nodes: int, in_steps: int = 12, out_steps: int = 
         from models.dlinear import DLinear
 
         return DLinear(num_nodes, in_steps, out_steps, in_dim, seed=seed, **kwargs)
-    if name == "stid":
+    if name in ("stid", "stid_compact"):
         from models.stid import STID
 
         return STID(num_nodes, in_steps, out_steps, in_dim, seed=seed, **kwargs)

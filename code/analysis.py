@@ -33,6 +33,10 @@ CONDITION_SPECS = [
 MAIN_MODELS = ["last_value", "hist_avg", "lightgbm", "lightgbm_neighbor",
                "lstm", "dlinear", "stid", "stgcn", "gwn_road", "dcrnn"]
 ABLATION_MODELS = ["gwn_road", "gwn_learned", "gwn_both", "gwn_random", "gwn_none"]
+# follow-up study (results_v2): extra controls and the masking-trained variants;
+# methods without prediction files are skipped, so this is harmless for results/.
+FOLLOWUP_MODELS = ["gwn_random_matched", "stid_compact", "gwn_both_mask", "gwn_road_mask",
+                   "gwn_none_mask", "stid_mask", "lstm_mask"]
 
 
 def discover_preds(dataset: str) -> dict[str, list[str]]:
@@ -109,7 +113,7 @@ def analyse_dataset(dataset: str, include_ablation: bool = True, save: bool = Tr
     conditions = build_conditions(data)
     ratio_bins = _ratio_bins(data)
     preds = discover_preds(dataset)
-    models = MAIN_MODELS + (ABLATION_MODELS[1:] if include_ablation else [])
+    models = MAIN_MODELS + (ABLATION_MODELS[1:] + FOLLOWUP_MODELS if include_ablation else [])
     rows = []
     for method in models:
         files = preds.get(method, [])

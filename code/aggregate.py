@@ -24,9 +24,13 @@ def load_runs() -> pd.DataFrame:
 
 def method_name(row) -> str:
     if row["family"] == "deep":
+        name = str(row["model"])
         if row["model"] == "gwn" and isinstance(row.get("graph_mode"), str) and row["graph_mode"]:
-            return f"gwn_{row['graph_mode']}"
-        return str(row["model"])
+            name = f"gwn_{row['graph_mode']}"
+        # runs trained with input-masking augmentation (train.py --train-mask-max)
+        if "_mask_s" in str(row.get("tag", "")):
+            name += "_mask"
+        return name
     return str(row["model"])
 
 
