@@ -51,3 +51,6 @@ Spotlight演示/
 *.out
 *.synctex.gz
 *.toc
+
+# Final report: separate git repo synced with Overleaf (see report/README.md)
+/report/
