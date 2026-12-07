@@ -34,3 +34,20 @@ results/logs/*.out.txt
 /Proposal.pdf
 /Spotlight.pdf
 Spotlight演示/
+
+# oh-my-claudecode local state (any directory)
+.omc/
+
+# Editor settings
+.vscode/
+
+# LaTeX build files
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
