@@ -1,0 +1,59 @@
+126 jobs in plan, 102 complete, 24 to run
+12-07 16:31:36 start: 24 pending, gpus=[0, 1, 2, 3], results=/local/scratch/yxu90/GitHub/ml_project/results_v2, control={'max_per_gpu': 6, 'headroom_gb': 8.0}
+12-07 16:31:36 [start] pems-bay_gwn_identity_mask_s1 gpu0 (gpu mem 0.0+0+5 of 96 GB; ours on gpu 1; 23 queued)
+12-07 16:31:36 [start] pems-bay_gwn_identity_s1 gpu1 (gpu mem 0.0+0+5 of 96 GB; ours on gpu 1; 22 queued)
+12-07 16:31:36 [start] pems-bay_gwn_learned_mask_s1 gpu2 (gpu mem 0.0+0+5 of 96 GB; ours on gpu 1; 21 queued)
+12-07 16:31:36 [start] pems-bay_gwn_random_matched_mask_s1 gpu3 (gpu mem 3.2+0+5 of 96 GB; ours on gpu 1; 20 queued)
+12-07 16:31:36 [start] pems-bay_gwn_identity_mask_s2 gpu0 (gpu mem 0.0+5+5 of 96 GB; ours on gpu 2; 19 queued)
+12-07 16:31:37 [start] pems-bay_gwn_identity_s2 gpu1 (gpu mem 0.0+5+5 of 96 GB; ours on gpu 2; 18 queued)
+12-07 16:31:37 [start] pems-bay_gwn_learned_mask_s2 gpu2 (gpu mem 0.0+5+5 of 96 GB; ours on gpu 2; 17 queued)
+12-07 16:31:37 [start] pems-bay_gwn_random_matched_mask_s2 gpu3 (gpu mem 3.2+5+5 of 96 GB; ours on gpu 2; 16 queued)
+12-07 16:31:37 [start] pems-bay_gwn_identity_mask_s3 gpu0 (gpu mem 0.0+10+5 of 96 GB; ours on gpu 3; 15 queued)
+12-07 16:31:37 [start] pems-bay_gwn_identity_s3 gpu1 (gpu mem 0.0+10+5 of 96 GB; ours on gpu 3; 14 queued)
+12-07 16:31:37 [start] pems-bay_gwn_learned_mask_s3 gpu2 (gpu mem 0.0+10+5 of 96 GB; ours on gpu 3; 13 queued)
+12-07 16:31:37 [start] pems-bay_gwn_random_matched_mask_s3 gpu3 (gpu mem 3.2+10+5 of 96 GB; ours on gpu 3; 12 queued)
+12-07 16:31:37 [start] metr-la_gwn_identity_mask_s1 gpu0 (gpu mem 0.0+15+5 of 96 GB; ours on gpu 4; 11 queued)
+12-07 16:31:37 [start] metr-la_gwn_identity_s1 gpu1 (gpu mem 0.0+15+5 of 96 GB; ours on gpu 4; 10 queued)
+12-07 16:31:38 [start] metr-la_gwn_learned_mask_s1 gpu2 (gpu mem 0.0+15+5 of 96 GB; ours on gpu 4; 9 queued)
+12-07 16:31:38 [start] metr-la_gwn_random_matched_mask_s1 gpu3 (gpu mem 3.2+15+5 of 96 GB; ours on gpu 4; 8 queued)
+12-07 16:31:38 [start] metr-la_gwn_identity_mask_s2 gpu0 (gpu mem 0.0+20+5 of 96 GB; ours on gpu 5; 7 queued)
+12-07 16:31:38 [start] metr-la_gwn_identity_s2 gpu1 (gpu mem 0.0+20+5 of 96 GB; ours on gpu 5; 6 queued)
+12-07 16:31:40 [start] metr-la_gwn_learned_mask_s2 gpu2 (gpu mem 0.0+20+5 of 96 GB; ours on gpu 5; 5 queued)
+12-07 16:31:41 [start] metr-la_gwn_random_matched_mask_s2 gpu3 (gpu mem 3.2+20+5 of 96 GB; ours on gpu 5; 4 queued)
+12-07 16:31:42 [start] metr-la_gwn_identity_mask_s3 gpu0 (gpu mem 0.0+25+5 of 96 GB; ours on gpu 6; 3 queued)
+12-07 16:31:42 [start] metr-la_gwn_identity_s3 gpu1 (gpu mem 0.0+25+5 of 96 GB; ours on gpu 6; 2 queued)
+12-07 16:31:42 [start] metr-la_gwn_learned_mask_s3 gpu2 (gpu mem 0.5+25+5 of 96 GB; ours on gpu 6; 1 queued)
+12-07 16:31:42 [start] metr-la_gwn_random_matched_mask_s3 gpu3 (gpu mem 3.2+25+5 of 96 GB; ours on gpu 6; 0 queued)
+12-07 16:31:52 [beat ] 24 running, 0 queued, 0 ok, 0 failed, 0.0 h | gpu0 9/96GB x6 | gpu1 9/96GB x6 | gpu2 9/96GB x6 | gpu3 13/96GB x6
+12-07 16:41:53 [beat ] 24 running, 0 queued, 0 ok, 0 failed, 0.2 h | gpu0 21/96GB x6 | gpu1 21/96GB x6 | gpu2 18/96GB x6 | gpu3 24/96GB x6
+12-07 16:51:33 [ok   ] metr-la_gwn_identity_mask_s1 gpu0 19.9 min (rc=0)
+12-07 16:51:53 [beat ] 23 running, 0 queued, 1 ok, 0 failed, 0.3 h | gpu0 18/96GB x5 | gpu1 21/96GB x6 | gpu2 18/96GB x6 | gpu3 24/96GB x6
+12-07 16:53:53 [ok   ] metr-la_gwn_identity_mask_s2 gpu0 22.2 min (rc=0)
+12-07 16:54:03 [ok   ] metr-la_gwn_identity_s2 gpu1 22.4 min (rc=0)
+12-07 16:54:23 [ok   ] metr-la_gwn_identity_mask_s3 gpu0 22.7 min (rc=0)
+12-07 16:56:23 [ok   ] metr-la_gwn_learned_mask_s3 gpu2 24.7 min (rc=0)
+12-07 16:57:03 [ok   ] metr-la_gwn_identity_s3 gpu1 25.4 min (rc=0)
+12-07 16:58:13 [ok   ] metr-la_gwn_random_matched_mask_s2 gpu3 26.5 min (rc=0)
+12-07 16:58:23 [ok   ] metr-la_gwn_random_matched_mask_s3 gpu3 26.7 min (rc=0)
+12-07 16:58:33 [ok   ] metr-la_gwn_learned_mask_s2 gpu2 26.9 min (rc=0)
+12-07 16:59:33 [ok   ] pems-bay_gwn_identity_s1 gpu1 27.9 min (rc=0)
+12-07 17:01:53 [beat ] 14 running, 0 queued, 10 ok, 0 failed, 0.5 h | gpu0 13/96GB x3 | gpu1 11/96GB x3 | gpu2 13/96GB x4 | gpu3 19/96GB x4
+12-07 17:02:33 [ok   ] metr-la_gwn_identity_s1 gpu1 30.9 min (rc=0)
+12-07 17:08:03 [ok   ] metr-la_gwn_learned_mask_s1 gpu2 36.4 min (rc=0)
+12-07 17:08:13 [ok   ] metr-la_gwn_random_matched_mask_s1 gpu3 36.6 min (rc=0)
+12-07 17:10:33 [ok   ] pems-bay_gwn_identity_mask_s2 gpu0 38.9 min (rc=0)
+12-07 17:11:53 [beat ] 10 running, 0 queued, 14 ok, 0 failed, 0.7 h | gpu0 8/96GB x2 | gpu1 8/96GB x2 | gpu2 11/96GB x3 | gpu3 16/96GB x3
+12-07 17:12:13 [ok   ] pems-bay_gwn_identity_s3 gpu1 40.6 min (rc=0)
+12-07 17:18:13 [ok   ] pems-bay_gwn_identity_s2 gpu1 46.6 min (rc=0)
+12-07 17:21:54 [beat ] 8 running, 0 queued, 16 ok, 0 failed, 0.8 h | gpu0 8/96GB x2 | gpu1 0/96GB x0 | gpu2 11/96GB x3 | gpu3 16/96GB x3
+12-07 17:24:14 [ok   ] pems-bay_gwn_identity_mask_s1 gpu0 52.6 min (rc=0)
+12-07 17:27:24 [ok   ] pems-bay_gwn_random_matched_mask_s2 gpu3 55.8 min (rc=0)
+12-07 17:28:34 [ok   ] pems-bay_gwn_identity_mask_s3 gpu0 56.9 min (rc=0)
+12-07 17:29:34 [ok   ] pems-bay_gwn_random_matched_mask_s3 gpu3 57.9 min (rc=0)
+12-07 17:30:44 [ok   ] pems-bay_gwn_learned_mask_s2 gpu2 59.1 min (rc=0)
+12-07 17:31:54 [beat ] 3 running, 0 queued, 21 ok, 0 failed, 1.0 h | gpu0 0/96GB x0 | gpu1 0/96GB x0 | gpu2 7/96GB x2 | gpu3 7/96GB x1
+12-07 17:34:44 [ok   ] pems-bay_gwn_learned_mask_s1 gpu2 63.1 min (rc=0)
+12-07 17:38:34 [ok   ] pems-bay_gwn_random_matched_mask_s1 gpu3 67.0 min (rc=0)
+12-07 17:41:54 [beat ] 1 running, 0 queued, 23 ok, 0 failed, 1.2 h | gpu0 0/96GB x0 | gpu1 0/96GB x0 | gpu2 4/96GB x1 | gpu3 3/96GB x0
+12-07 17:42:24 [ok   ] pems-bay_gwn_learned_mask_s3 gpu2 70.8 min (rc=0)
+12-07 17:42:24 === done: 24 ok, 0 failed, 1.2 h ===

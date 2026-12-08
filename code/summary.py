@@ -82,7 +82,8 @@ def section_answers(main: pd.DataFrame, cond: pd.DataFrame, rob: pd.DataFrame) -
             if not road.empty:
                 base = float(road["mae"].iloc[0])
                 parts = []
-                for m in ["gwn_both", "gwn_learned", "gwn_random", "gwn_none"]:
+                for m in ["gwn_both", "gwn_learned", "gwn_random_matched", "gwn_random",
+                          "gwn_identity", "gwn_none"]:
                     row = ab[ab["method"] == m]
                     if row.empty:
                         continue
@@ -118,7 +119,8 @@ def section_answers(main: pd.DataFrame, cond: pd.DataFrame, rob: pd.DataFrame) -
                 for mode, label in (("random", "random input dropout"),
                                     ("outage", "whole-sensor outage")):
                     bits = []
-                    for m in ["gwn_road", "gwn_none", "stid", "lstm"]:
+                    for m in ["gwn_both", "gwn_both_mask", "gwn_road", "gwn_road_mask", "gwn_identity",
+                              "gwn_identity_mask", "stid", "stid_mask", "lstm", "lstm_mask"]:
                         g2 = r[(r["model"] == m) & (r["mode"] == mode)]
                         if g2.empty:
                             continue

@@ -15,7 +15,12 @@ central ablation of the project:
   random_matched : only a fixed random graph with exactly the road graph's number of
              off-diagonal edges, carrying a random permutation of the road graph's
              edge weights and the road graph's diagonal (follow-up control)
-  none     : graph convolution switched off entirely (1x1 conv path)
+  identity : "no spatial mixing" control matched to road/random: the same diffusion
+             layers, parameter count, initialisation and dropout (two supports), but
+             both supports are the identity, so every sensor only sees itself.
+             (Its function class equals "none": the diffusion conv then just maps
+             five copies of x through a 1x1 conv.)
+  none     : graph convolution switched off entirely (1x1 conv path; fewer parameters)
 """
 from __future__ import annotations
 
@@ -23,7 +28,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-GRAPH_MODES = ("road", "learned", "both", "random", "random_matched", "none")
+GRAPH_MODES = ("road", "learned", "both", "random", "random_matched", "identity", "none")
 
 
 def random_walk_matrix(a: torch.Tensor, self_loops: bool = True) -> torch.Tensor:
@@ -117,6 +122,9 @@ class GraphWaveNet(nn.Module):
         elif graph_mode == "random_matched":
             p = random_walk_matrix(matched_random_graph(adj, seed), self_loops=True)
             static = [p, p.t()]
+        elif graph_mode == "identity":
+            eye = torch.eye(num_nodes)
+            static = [eye, eye.clone()]
         if static:
             self.register_buffer("static_supports", torch.stack(static), persistent=False)
         self.supports_len = len(static) + (1 if self.addaptadj else 0)

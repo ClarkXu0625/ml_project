@@ -4,13 +4,13 @@
 
 ## 1. What was run
 
-110 runs, 110 unique tags.
+134 runs, 134 unique tags.
 
 | dataset | family | model | runs |
 |---|---|---|---|
 | metr-la | deep | dcrnn | 3 |
 | metr-la | deep | dlinear | 3 |
-| metr-la | deep | gwn | 27 |
+| metr-la | deep | gwn | 39 |
 | metr-la | deep | lstm | 6 |
 | metr-la | deep | stgcn | 3 |
 | metr-la | deep | stid | 6 |
@@ -21,7 +21,7 @@
 | metr-la | simple | last_value | 1 |
 | pems-bay | deep | dcrnn | 3 |
 | pems-bay | deep | dlinear | 3 |
-| pems-bay | deep | gwn | 27 |
+| pems-bay | deep | gwn | 39 |
 | pems-bay | deep | lstm | 6 |
 | pems-bay | deep | stgcn | 3 |
 | pems-bay | deep | stid | 6 |
@@ -45,11 +45,15 @@
 | dlinear | deep | 3.282 | 3.991 | 5.136 | 4.137 | 7.955 | 11.52 | 3 |
 | gwn_both | deep | 2.705 | 3.065 | 3.450 | 3.073 | 6.200 | 8.51 | 3 |
 | gwn_both_mask | deep | 2.692 | 3.031 | 3.407 | 3.043 | 6.140 | 8.36 | 3 |
+| gwn_identity | deep | 2.967 | 3.547 | 4.348 | 3.621 | 7.296 | 10.55 | 3 |
+| gwn_identity_mask | deep | 2.969 | 3.549 | 4.354 | 3.624 | 7.302 | 10.52 | 3 |
 | gwn_learned | deep | 2.757 | 3.100 | 3.464 | 3.107 | 6.281 | 8.75 | 3 |
+| gwn_learned_mask | deep | 2.717 | 3.048 | 3.418 | 3.061 | 6.142 | 8.44 | 3 |
 | gwn_none | deep | 2.974 | 3.557 | 4.360 | 3.630 | 7.311 | 10.53 | 3 |
 | gwn_none_mask | deep | 2.966 | 3.544 | 4.345 | 3.618 | 7.284 | 10.49 | 3 |
 | gwn_random | deep | 2.830 | 3.208 | 3.580 | 3.206 | 6.521 | 9.06 | 3 |
 | gwn_random_matched | deep | 2.829 | 3.209 | 3.586 | 3.208 | 6.540 | 9.12 | 3 |
+| gwn_random_matched_mask | deep | 2.811 | 3.165 | 3.493 | 3.156 | 6.439 | 8.95 | 3 |
 | gwn_road | deep | 2.741 | 3.122 | 3.563 | 3.142 | 6.288 | 8.75 | 3 |
 | gwn_road_mask | deep | 2.708 | 3.055 | 3.444 | 3.069 | 6.184 | 8.55 | 3 |
 | lstm | deep | 2.982 | 3.566 | 4.369 | 3.639 | 7.310 | 10.64 | 3 |
@@ -71,11 +75,15 @@
 | dlinear | deep | 1.580 | 2.143 | 2.965 | 2.229 | 4.986 | 4.97 | 3 |
 | gwn_both | deep | 1.302 | 1.618 | 1.898 | 1.606 | 3.584 | 3.59 | 3 |
 | gwn_both_mask | deep | 1.303 | 1.614 | 1.890 | 1.602 | 3.575 | 3.58 | 3 |
+| gwn_identity | deep | 1.384 | 1.811 | 2.306 | 1.834 | 4.158 | 4.23 | 3 |
+| gwn_identity_mask | deep | 1.385 | 1.814 | 2.311 | 1.837 | 4.168 | 4.24 | 3 |
 | gwn_learned | deep | 1.321 | 1.639 | 1.914 | 1.625 | 3.616 | 3.62 | 3 |
+| gwn_learned_mask | deep | 1.316 | 1.627 | 1.899 | 1.614 | 3.592 | 3.59 | 3 |
 | gwn_none | deep | 1.386 | 1.814 | 2.311 | 1.837 | 4.164 | 4.23 | 3 |
 | gwn_none_mask | deep | 1.386 | 1.815 | 2.313 | 1.838 | 4.162 | 4.23 | 3 |
 | gwn_random | deep | 1.337 | 1.662 | 1.948 | 1.649 | 3.679 | 3.71 | 3 |
 | gwn_random_matched | deep | 1.335 | 1.656 | 1.939 | 1.643 | 3.663 | 3.68 | 3 |
+| gwn_random_matched_mask | deep | 1.346 | 1.667 | 1.935 | 1.649 | 3.663 | 3.70 | 3 |
 | gwn_road | deep | 1.322 | 1.652 | 1.960 | 1.644 | 3.659 | 3.67 | 3 |
 | gwn_road_mask | deep | 1.326 | 1.649 | 1.938 | 1.638 | 3.633 | 3.66 | 3 |
 | lstm | deep | 1.386 | 1.815 | 2.314 | 1.838 | 4.160 | 4.25 | 3 |
@@ -92,18 +100,18 @@
 
 * Best graph-free model: **stid** (MAE 3.107 mph); best graph-based model: **gwn_both** (MAE 3.018 mph). The graph buys 2.9% MAE over the best graph-free model.
 * A pooled LightGBM with neighbour-speed features reaches MAE 3.367 mph, i.e. 10.4% worse than gwn_both and 7.7% worse than stid.
-* Graph WaveNet with the other graph sources, MAE and change vs the road graph in brackets (positive = lower error than the road graph): both 3.018 (2.0%); learned 3.050 (1.0%); random 3.145 (-2.1%); none 3.541 (-14.9%).
+* Graph WaveNet with the other graph sources, MAE and change vs the road graph in brackets (positive = lower error than the road graph): both 3.018 (2.0%); learned 3.050 (1.0%); random_matched 3.146 (-2.1%); random 3.145 (-2.1%); identity 3.531 (-14.6%); none 3.541 (-14.9%).
 * GWN(road) vs STID by traffic state: gain is largest under **congested** (1.06 mph) and smallest under **transition** (-0.14 mph).
 * GWN(road) vs GWN(none) by traffic state: gain is largest under **congested** (2.26 mph) and smallest under **free** (0.19 mph).
-* 60-min MAE at 50% random input dropout: 4.29 for gwn_road (+0.72); 5.04 for gwn_none (+0.68); 3.91 for stid (+0.38); 5.09 for lstm (+0.72).
-* 60-min MAE at 50% whole-sensor outage: 5.09 for gwn_road (+1.53); 6.38 for gwn_none (+2.01); 4.03 for stid (+0.50); 6.42 for lstm (+2.05).
+* 60-min MAE at 50% random input dropout: 4.07 for gwn_both (+0.62); 3.45 for gwn_both_mask (+0.05); 4.29 for gwn_road (+0.72); 3.51 for gwn_road_mask (+0.07); 4.95 for gwn_identity (+0.60); 4.58 for gwn_identity_mask (+0.22); 3.91 for stid (+0.38); 3.62 for stid_mask (+0.07); 5.09 for lstm (+0.72); 4.57 for lstm_mask (+0.21).
+* 60-min MAE at 50% whole-sensor outage: 4.25 for gwn_both (+0.80); 3.51 for gwn_both_mask (+0.10); 5.09 for gwn_road (+1.53); 3.59 for gwn_road_mask (+0.15); 6.39 for gwn_identity (+2.04); 6.25 for gwn_identity_mask (+1.90); 4.03 for stid (+0.50); 3.75 for stid_mask (+0.20); 6.42 for lstm (+2.05); 6.26 for lstm_mask (+1.90).
 
 ### PEMS-BAY
 
 * Best graph-free model: **stid** (MAE 1.563 mph); best graph-based model: **gwn_both** (MAE 1.553 mph). The graph buys 0.6% MAE over the best graph-free model.
 * A pooled LightGBM with neighbour-speed features reaches MAE 1.749 mph, i.e. 11.2% worse than gwn_both and 10.6% worse than stid.
-* Graph WaveNet with the other graph sources, MAE and change vs the road graph in brackets (positive = lower error than the road graph): both 1.553 (2.3%); learned 1.572 (1.1%); random 1.593 (-0.3%); none 1.770 (-11.4%).
+* Graph WaveNet with the other graph sources, MAE and change vs the road graph in brackets (positive = lower error than the road graph): both 1.553 (2.3%); learned 1.572 (1.1%); random_matched 1.588 (0.1%); random 1.593 (-0.3%); identity 1.767 (-11.2%); none 1.770 (-11.4%).
 * GWN(road) vs STID by traffic state: gain is largest under **congested** (0.09 mph) and smallest under **transition** (-0.22 mph).
 * GWN(road) vs GWN(none) by traffic state: gain is largest under **congested** (1.80 mph) and smallest under **free** (0.07 mph).
-* 60-min MAE at 50% random input dropout: 3.45 for gwn_road (+1.49); 3.76 for gwn_none (+1.45); 3.00 for stid (+1.10); 3.91 for lstm (+1.59).
-* 60-min MAE at 50% whole-sensor outage: 3.76 for gwn_road (+1.80); 3.83 for gwn_none (+1.52); 3.20 for stid (+1.29); 3.92 for lstm (+1.61).
+* 60-min MAE at 50% random input dropout: 3.04 for gwn_both (+1.14); 1.94 for gwn_both_mask (+0.05); 3.45 for gwn_road (+1.49); 2.01 for gwn_road_mask (+0.07); 3.81 for gwn_identity (+1.50); 2.43 for gwn_identity_mask (+0.12); 3.00 for stid (+1.10); 2.00 for stid_mask (+0.08); 3.91 for lstm (+1.59); 2.44 for lstm_mask (+0.12).
+* 60-min MAE at 50% whole-sensor outage: 3.55 for gwn_both (+1.66); 2.13 for gwn_both_mask (+0.24); 3.76 for gwn_road (+1.80); 2.29 for gwn_road_mask (+0.35); 3.85 for gwn_identity (+1.55); 3.44 for gwn_identity_mask (+1.13); 3.20 for stid (+1.29); 2.23 for stid_mask (+0.31); 3.92 for lstm (+1.61); 3.44 for lstm_mask (+1.12).

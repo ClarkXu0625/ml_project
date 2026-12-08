@@ -5,9 +5,9 @@ results stay untouched:
 
   * every deep model, 3 seeds, epoch cap 200 (early stopping patience 10)
   * STID as published (``stid``) and our earlier compact STID (``stid_compact``)
-  * Graph WaveNet with the six graph modes, incl. ``random_matched``
+  * Graph WaveNet with seven graph modes, incl. ``random_matched`` and ``identity``
   * input-masking-trained variants (``--train-mask-max 0.5``) of gwn_both,
-    gwn_road, gwn_none, stid and lstm
+    gwn_road, gwn_none, stid, lstm, gwn_random_matched, gwn_learned, gwn_identity
 
 Scheduling: jobs are spread over the GPUs, at most ``max_per_gpu`` of ours per GPU.
 Before every launch the GPU's current memory use is read from nvidia-smi and the
@@ -43,9 +43,12 @@ SEEDS = (1, 2, 3)
 EPOCHS = 200
 
 DEEP = [("dcrnn", None), ("gwn", "both"), ("gwn", "learned"), ("gwn", "road"),
-        ("gwn", "random"), ("gwn", "random_matched"), ("gwn", "none"), ("stgcn", None),
+        ("gwn", "random"), ("gwn", "random_matched"), ("gwn", "identity"), ("gwn", "none"),
+        ("stgcn", None),
         ("lstm", None), ("stid", None), ("stid_compact", None), ("dlinear", None)]
-MASKED = [("gwn", "both"), ("gwn", "road"), ("gwn", "none"), ("stid", None), ("lstm", None)]
+MASKED = [("gwn", "both"), ("gwn", "road"), ("gwn", "none"), ("stid", None), ("lstm", None),
+          # round 2: attribute outage robustness (road vs random vs learned vs self-only)
+          ("gwn", "random_matched"), ("gwn", "learned"), ("gwn", "identity")]
 
 # Rough relative cost (minutes per run on the original RTX 4060 Ti) -- only used to
 # start the longest jobs first so the tail of the night is short.

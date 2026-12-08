@@ -55,7 +55,7 @@ def analyse(dataset: str, seeds=(1, 2, 3)) -> pd.DataFrame:
     data = TrafficData(dataset)
     road = road_adjacency(data)
     rows = []
-    for mode in ("learned", "both"):
+    for mode in ("learned", "both", "learned_mask", "both_mask"):
         for seed in seeds:
             path = os.path.join(CKPT_DIR, f"{dataset}_gwn_{mode}_s{seed}.pt")
             if not os.path.exists(path):
@@ -64,11 +64,14 @@ def analyse(dataset: str, seeds=(1, 2, 3)) -> pd.DataFrame:
             acc = float(np.corrcoef(adp.ravel(), road.ravel())[0, 1])
             sp = float(spearmanr(adp.ravel(), road.ravel()).statistic) if spearmanr else float("nan")
             n = road.shape[0]
-            k = int((road > 0).sum())
+            off = ~np.eye(n, dtype=bool)
+            k = int((road[off] > 0).sum())          # off-diagonal road edges only
             row = {
                 "dataset": dataset, "graph_mode": mode, "seed": seed,
                 "pearson_vs_road": acc, "spearman_vs_road": sp,
                 "topk_overlap_vs_road": topk_overlap(adp, road, k),
+                # expected overlap if the learned top-k were random off-diagonal pairs
+                "topk_overlap_chance": k / float(n * (n - 1)),
                 "n_road_edges": k,
                 "adp_density": float((adp > 1.0 / n).mean()),
                 "adp_self_weight": float(np.diag(adp).mean()),

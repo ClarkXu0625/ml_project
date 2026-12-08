@@ -35,8 +35,9 @@ MAIN_MODELS = ["last_value", "hist_avg", "lightgbm", "lightgbm_neighbor",
 ABLATION_MODELS = ["gwn_road", "gwn_learned", "gwn_both", "gwn_random", "gwn_none"]
 # follow-up study (results_v2): extra controls and the masking-trained variants;
 # methods without prediction files are skipped, so this is harmless for results/.
-FOLLOWUP_MODELS = ["gwn_random_matched", "stid_compact", "gwn_both_mask", "gwn_road_mask",
-                   "gwn_none_mask", "stid_mask", "lstm_mask"]
+FOLLOWUP_MODELS = ["gwn_random_matched", "gwn_identity", "stid_compact", "gwn_both_mask",
+                   "gwn_road_mask", "gwn_none_mask", "stid_mask", "lstm_mask",
+                   "gwn_random_matched_mask", "gwn_learned_mask", "gwn_identity_mask"]
 
 
 def discover_preds(dataset: str) -> dict[str, list[str]]:

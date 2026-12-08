@@ -22,7 +22,8 @@ from datasets import TrafficData
 plt.rcParams.update({
     "figure.dpi": 120,
     "savefig.dpi": 200,
-    "font.family": "DejaVu Sans",
+    # Liberation Sans is metric-compatible with Arial, the slide deck's font.
+    "font.family": ["Liberation Sans", "DejaVu Sans"],
     "font.size": 9,
     "axes.titlesize": 10,
     "axes.labelsize": 9,
@@ -42,24 +43,42 @@ GREEN = "#2E8B57"
 RED = "#B6403A"
 LIGHT = "#E8EFF8"
 
+# Slide-deck palette (presentation/build_deck.js THEME), so the report figures
+# and the slides use the same colours: amber = graph-based models, teal =
+# graph-free models, grey = baselines and the no-neighbour control, purple =
+# random-graph control, red = congestion / historical-average reference.
+AMBER = "#E08A00"
+AMBER_DARK = "#A35F00"
+AMBER_LIGHT = "#F2C27A"
+TEAL = "#0F7C8C"
+SLATE = "#2E3B4A"
+STEEL = "#8A96A3"
+SILVER = "#B8C0C8"
+PURPLE = "#5B4B8A"
+BRAKE = "#C8323C"
+
 FAMILY_COLORS = {"simple": GREY, "lightgbm": ORANGE, "deep": NAVY}
 METHOD_COLORS = {
-    "last_value": "#A9B0BC", "hist_avg": GREY,
-    "lightgbm": "#D9A05B", "lightgbm_neighbor": ORANGE,
-    "lstm": "#7FA8D9", "dlinear": "#5C8CC9", "stid": GREEN,
-    "stgcn": "#4A78C8", "gwn_road": NAVY, "dcrnn": DARK,
-    "gwn_learned": "#5C8CC9", "gwn_both": NAVY, "gwn_random": "#9C6BAF",
-    "gwn_none": "#777777",
+    "last_value": "#6B7785", "hist_avg": "#E59A9F",  # light red: hist. average is red everywhere
+    "lightgbm": "#D3D8DD", "lightgbm_neighbor": STEEL,
+    "lstm": "#6FB3BD", "dlinear": "#A5D0D6", "stid": TEAL,
+    "stgcn": "#E6B85C", "gwn_road": AMBER_DARK, "dcrnn": "#7A4A00",
+    "gwn_learned": "#C9A227", "gwn_both": AMBER, "gwn_random": "#8F82B5",
+    "gwn_none": "#5E6B78", "gwn_random_matched": PURPLE, "gwn_identity": STEEL,
+    "stid_compact": "#5FA8B2",
 }
 MODEL_LABEL = {
     "last_value": "Last value", "hist_avg": "Hist. average",
-    "lightgbm": "LightGBM", "lightgbm_neighbor": "LightGBM+neigh.",
+    "lightgbm": "LightGBM", "lightgbm_neighbor": "LightGBM + nbrs",
     "lstm": "LSTM", "dlinear": "DLinear", "stid": "STID",
-    "stgcn": "STGCN", "gwn_road": "GWN (road only)",
-    "dcrnn": "DCRNN", "gwn_learned": "GWN (learned only)",
-    "gwn_both": "Graph WaveNet", "gwn_none": "GWN (no graph)",
-    "gwn_random": "GWN random", "gwn_none": "GWN none",
+    "stgcn": "STGCN", "gwn_road": "GWN (road)",
+    "dcrnn": "DCRNN", "gwn_learned": "GWN (learned)",
+    "gwn_both": "GWN (road + learned)",
+    "gwn_random": "GWN (random)", "gwn_none": "GWN (no graph)",
+    "gwn_random_matched": "GWN (matched random)", "gwn_identity": "GWN (identity)",
+    "stid_compact": "STID (compact)",
 }
+MODEL_LABEL.update({f"{k}_mask": f"{v}, mask-trained" for k, v in list(MODEL_LABEL.items())})
 DATASET_LABEL = {"metr-la": "METR-LA", "pems-bay": "PEMS-BAY"}
 # main comparison shows the published Graph WaveNet configuration (road +
 # adaptive adjacency); the other graph sources live in the ablation figure.
@@ -150,8 +169,11 @@ def fig_ablation(main: pd.DataFrame) -> None:
     spatial component.  Modes are ordered by how much graph information they
     carry.
     """
-    modes = ["gwn_none", "gwn_random", "gwn_road", "gwn_learned", "gwn_both"]
-    short = {"gwn_none": "none\n(no graph)", "gwn_random": "random\ngraph",
+    # gwn_random (Bernoulli, unweighted, ~13% denser) is superseded by the
+    # edge-count- and weight-matched random graph; it stays in the tables.
+    modes = ["gwn_none", "gwn_identity", "gwn_random_matched", "gwn_road", "gwn_learned", "gwn_both"]
+    short = {"gwn_none": "none\n(no graph)", "gwn_identity": "identity\ngraph",
+             "gwn_random_matched": "matched\nrandom", "gwn_random": "random\ngraph",
              "gwn_road": "road\ngraph", "gwn_learned": "learned\nadjacency",
              "gwn_both": "road +\nlearned"}
     datasets = [d for d in ("metr-la", "pems-bay") if d in set(main["dataset"])]
@@ -466,41 +488,76 @@ def fig_spatial(fig_spec=("gwn_both", "stid")) -> None:
 
 
 def fig_robustness(rob: pd.DataFrame) -> None:
+    """All-step MAE under test-time input removal, normal vs mask-trained.
+
+    Each model's seeds are first averaged over the repeats of a level; points
+    are the mean over seeds and error bars the s.d. over seeds.  Dashed lines:
+    trained on clean inputs; solid: trained with input masking (``_mask``).
+    The grey dotted line is the historical average, which uses no recent input.
+    """
     if rob.empty:
         return
     datasets = [d for d in ("metr-la", "pems-bay") if d in set(rob["dataset"])]
-    models = [m for m in ("gwn_road", "gwn_none", "stid", "lstm") if m in set(rob["model"])]
-    modes = ["random", "outage"]
-    fig, axes = plt.subplots(len(modes), len(datasets), figsize=(9.2, 5.2), sharex=True)
+    # (key, label, colour, also plot the clean-trained run?).  Learned only and
+    # matched random are shown mask-trained only, to keep the panels readable.
+    models = [("gwn_both", MODEL_LABEL["gwn_both"], AMBER, True),
+              ("gwn_learned", MODEL_LABEL["gwn_learned"], METHOD_COLORS["gwn_learned"], False),
+              ("gwn_road", MODEL_LABEL["gwn_road"], AMBER_DARK, True),
+              ("gwn_random_matched", MODEL_LABEL["gwn_random_matched"], PURPLE, False),
+              ("stid", "STID", TEAL, True),
+              ("gwn_identity", MODEL_LABEL["gwn_identity"], STEEL, True)]
+    # one marker per model, so overlapping lines stay identifiable (also in greyscale)
+    markers = {"gwn_both": "o", "gwn_learned": "^", "gwn_road": "s",
+               "gwn_random_matched": "D", "stid": "v", "gwn_identity": "P"}
+    hist = {}
+    main_path = os.path.join(TABLE_DIR, "main_results.csv")
+    if os.path.exists(main_path):
+        mr = pd.read_csv(main_path)
+        for ds in datasets:
+            h = mr[(mr["dataset"] == ds) & (mr["method"] == "hist_avg")]
+            if not h.empty:
+                hist[ds] = float(h["mae"].iloc[0])
+    modes = [("random", "random readings removed"), ("outage", "sensors silenced (outage)")]
+    fig, axes = plt.subplots(len(modes), len(datasets), figsize=(9.2, 4.7), sharex=True)
     if len(datasets) == 1:
         axes = axes[:, None]
-    for r, mode in enumerate(modes):
+    for r, (mode, mode_label) in enumerate(modes):
         for c, ds in enumerate(datasets):
             ax = axes[r, c]
             sub = rob[(rob["dataset"] == ds) & (rob["mode"] == mode)]
-            for m in models:
-                g = sub[sub["model"] == m]
-                if g.empty:
-                    continue
-                agg = g.groupby("level")["mae_60"].agg(["mean", "std"]).sort_index()
-                ax.errorbar(agg.index * 100, agg["mean"], yerr=agg["std"], marker="o", ms=3.2,
-                            lw=1.4, capsize=2,
-                            color={"gwn_road": NAVY, "gwn_none": "#777777",
-                                   "stid": GREEN, "lstm": "#7FA8D9"}.get(m, GREY),
-                            label=MODEL_LABEL.get(m, m))
-            ax.set_ylabel("MAE @ 60 min (mph)")
-            if r == 0:
-                ax.set_title(f"{DATASET_LABEL.get(ds, ds)} — {mode} missing")
+            for key, label, color, show_clean in models:
+                for suffix, ls, mfc, tag in (("", "--", "white", ""), ("_mask", "-", color, ", mask-trained")):
+                    if suffix == "" and not show_clean:
+                        continue
+                    g = sub[sub["model"] == key + suffix]
+                    if g.empty:
+                        continue
+                    per_seed = g.groupby(["level", "seed"])["mae"].mean()
+                    agg = per_seed.groupby("level").agg(["mean", "std"]).sort_index()
+                    ax.errorbar(agg.index * 100, agg["mean"], yerr=agg["std"].fillna(0),
+                                marker=markers[key], ms=3.6, lw=1.3, ls=ls, mfc=mfc, capsize=2, color=color,
+                                label=label + tag)
+            if ds in hist:
+                ax.axhline(hist[ds], color=BRAKE, lw=1.0, ls=":")
+                ax.text(0.01, hist[ds], " hist. average", color=BRAKE, fontsize=6.8, va="bottom",
+                        transform=ax.get_yaxis_transform())
+            ax.set_ylabel("MAE, all steps (mph)")
+            ax.set_title(f"{DATASET_LABEL.get(ds, ds)} — {mode_label}", fontsize=9)
             if r == len(modes) - 1:
-                ax.set_xlabel("% of input observations removed")
-    axes[0, 0].legend(fontsize=7)
+                ax.set_xlabel("% of test inputs removed")
+    from matplotlib.lines import Line2D
+    handles = [Line2D([], [], color=c, marker=markers[k], ms=3.6, lw=1.6, label=lab) for k, lab, c, _ in models]
+    handles += [Line2D([], [], color=SLATE, marker="o", ms=3.2, lw=1.3, ls="--", mfc="white",
+                       label="trained on clean inputs"),
+                Line2D([], [], color=SLATE, marker="o", ms=3.2, lw=1.3, label="mask-trained")]
+    fig.legend(handles=handles, loc="upper center", ncol=4, fontsize=7, bbox_to_anchor=(0.5, 1.07))
     fig.tight_layout()
     _save(fig, "fig6_robustness")
 
 
 def fig_eda() -> None:
     fig, axes = plt.subplots(2, 2, figsize=(9.2, 5.4))
-    colors = {"metr-la": NAVY, "pems-bay": ORANGE}
+    colors = {"metr-la": SLATE, "pems-bay": STEEL}
     for ds in ("metr-la", "pems-bay"):
         data = TrafficData(ds)
         dt = pd.to_datetime(data.timestamps, unit="s")
@@ -508,10 +565,10 @@ def fig_eda() -> None:
         dow = dt.day_of_week.to_numpy()
         r = np.where(data.mask, data.values / data.free_flow_speed[None, :], np.nan)
         ax = axes[0, 0]
-        ax.hist(r[np.isfinite(r)], bins=60, range=(0.2, 1.4), density=True, alpha=0.55,
-                color=colors[ds], label=DATASET_LABEL[ds])
-        ax.axvline(0.6, color=RED, lw=0.8, ls="--")
-        ax.axvline(0.8, color=RED, lw=0.8, ls="--")
+        ax.hist(r[np.isfinite(r)], bins=60, range=(0.2, 1.4), density=True, histtype="step",
+                lw=1.4, color=colors[ds], label=DATASET_LABEL[ds])
+        ax.axvline(0.6, color=BRAKE, lw=0.8, ls="--")
+        ax.axvline(0.8, color=BRAKE, lw=0.8, ls="--")
         ax.set_xlabel("speed / free-flow reference speed")
         ax.set_ylabel("density")
         ax.set_title("(a) Speed ratio distribution")

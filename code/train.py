@@ -54,7 +54,7 @@ def parse_args(argv=None):
     p.add_argument("--patience", type=int, default=10)
     p.add_argument("--grad-clip", type=float, default=5.0)
     p.add_argument("--graph-mode", default=None,
-                   help="for gwn: road/learned/both/random/random_matched/none")
+                   help="for gwn: road/learned/both/random/random_matched/identity/none")
     p.add_argument("--train-mask-max", type=float, default=0.0,
                    help="input-masking augmentation: each training sample is corrupted with "
                         "p ~ U(0, max), as random dropout or whole-sensor outage (50/50); 0 = off")

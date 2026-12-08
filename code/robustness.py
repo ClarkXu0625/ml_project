@@ -36,6 +36,7 @@ ALL_MODELS = {
     "gwn_road": dict(model="gwn", graph_mode="road"),
     "gwn_random": dict(model="gwn", graph_mode="random"),
     "gwn_random_matched": dict(model="gwn", graph_mode="random_matched"),
+    "gwn_identity": dict(model="gwn", graph_mode="identity"),
     "gwn_none": dict(model="gwn", graph_mode="none"),
     "stid": dict(model="stid"),
     "stid_compact": dict(model="stid_compact"),
@@ -44,7 +45,8 @@ ALL_MODELS = {
     "lstm": dict(model="lstm"),
     "dlinear": dict(model="dlinear"),
 }
-for _name in ("gwn_both", "gwn_road", "gwn_none", "stid", "lstm"):
+for _name in ("gwn_both", "gwn_road", "gwn_none", "stid", "lstm",
+              "gwn_random_matched", "gwn_learned", "gwn_identity"):
     ALL_MODELS[_name + "_mask"] = dict(ALL_MODELS[_name], suffix="mask")
 DEFAULT_MODELS = ALL_MODELS
 LEVELS = (0.1, 0.2, 0.3, 0.4, 0.5)
@@ -74,6 +76,9 @@ def load_trained(dataset: str, spec: dict, device: str, seed: int = 1, data: Tra
         kwargs["graph_mode"] = spec.get("graph_mode", "road")
     model = build_model(spec["model"], data.num_nodes, IN_STEPS, OUT_STEPS, IN_DIM,
                         adj=torch.from_numpy(data.adj), seed=ckpt["args"].get("seed", 1), **kwargs)
+    saved_gm = ckpt.get("model_kwargs", {}).get("graph_mode")
+    if spec["model"] == "gwn" and saved_gm and saved_gm != kwargs["graph_mode"]:
+        raise ValueError(f"{tag}: checkpoint graph_mode {saved_gm} != {kwargs['graph_mode']}")
     model.load_state_dict(ckpt["model"])
     model.to(device).eval()
     return model, ckpt.get("args", {}), tag

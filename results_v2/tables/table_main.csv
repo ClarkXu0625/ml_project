@@ -6,20 +6,24 @@ METR-LA,LightGBM+neigh.,lightgbm,2.913,3.415,3.990,3.367,6.790,9.83
 METR-LA,DCRNN,deep,2.776,3.158,3.663,3.136,6.366,8.79
 METR-LA,DLinear,deep,3.282,3.991,5.136,4.023,7.881,11.13
 METR-LA,Graph WaveNet,deep,2.705,3.065,3.450,3.018,6.131,8.31
-METR-LA,gwn_both_mask,deep,2.692,3.031,3.407,2.989,6.069,8.17
+METR-LA,"Graph WaveNet, mask-trained",deep,2.692,3.031,3.407,2.989,6.069,8.17
+METR-LA,GWN (identity graph),deep,2.967,3.547,4.348,3.531,7.218,10.22
+METR-LA,"GWN (identity graph), mask-trained",deep,2.969,3.549,4.354,3.535,7.223,10.19
 METR-LA,GWN (learned only),deep,2.757,3.100,3.464,3.050,6.199,8.54
+METR-LA,"GWN (learned only), mask-trained",deep,2.717,3.048,3.418,3.006,6.068,8.25
 METR-LA,GWN none,deep,2.974,3.557,4.360,3.541,7.233,10.20
-METR-LA,gwn_none_mask,deep,2.966,3.544,4.345,3.530,7.204,10.15
+METR-LA,"GWN none, mask-trained",deep,2.966,3.544,4.345,3.530,7.204,10.15
 METR-LA,GWN random,deep,2.830,3.208,3.580,3.145,6.437,8.83
-METR-LA,gwn_random_matched,deep,2.829,3.209,3.586,3.146,6.452,8.89
+METR-LA,GWN (matched random),deep,2.829,3.209,3.586,3.146,6.452,8.89
+METR-LA,"GWN (matched random), mask-trained",deep,2.811,3.165,3.493,3.099,6.352,8.75
 METR-LA,GWN (road only),deep,2.741,3.122,3.563,3.081,6.216,8.53
-METR-LA,gwn_road_mask,deep,2.708,3.055,3.444,3.013,6.111,8.35
+METR-LA,"GWN (road only), mask-trained",deep,2.708,3.055,3.444,3.013,6.111,8.35
 METR-LA,LSTM,deep,2.982,3.566,4.369,3.549,7.230,10.31
-METR-LA,lstm_mask,deep,2.973,3.555,4.360,3.540,7.210,10.25
+METR-LA,"LSTM, mask-trained",deep,2.973,3.555,4.360,3.540,7.210,10.25
 METR-LA,STGCN,deep,2.879,3.344,3.914,3.306,6.677,9.41
 METR-LA,STID,deep,2.800,3.166,3.535,3.107,6.454,9.06
-METR-LA,stid_compact,deep,2.851,3.212,3.606,3.157,6.438,9.12
-METR-LA,stid_mask,deep,2.807,3.173,3.548,3.117,6.444,8.99
+METR-LA,STID (compact),deep,2.851,3.212,3.606,3.157,6.438,9.12
+METR-LA,"STID, mask-trained",deep,2.807,3.173,3.548,3.117,6.444,8.99
 PEMS-BAY,Hist. average,simple,2.632,2.631,2.629,2.631,5.228,6.18
 PEMS-BAY,Last value,simple,3.318,3.696,4.377,3.740,8.438,8.59
 PEMS-BAY,LightGBM,lightgbm,1.400,1.817,2.227,1.756,4.051,4.11
@@ -27,17 +31,21 @@ PEMS-BAY,LightGBM+neigh.,lightgbm,1.396,1.811,2.220,1.749,4.020,4.08
 PEMS-BAY,DCRNN,deep,1.370,1.709,2.051,1.661,3.731,3.73
 PEMS-BAY,DLinear,deep,1.580,2.143,2.965,2.135,4.996,4.73
 PEMS-BAY,Graph WaveNet,deep,1.302,1.618,1.898,1.553,3.559,3.47
-PEMS-BAY,gwn_both_mask,deep,1.303,1.614,1.890,1.550,3.547,3.46
+PEMS-BAY,"Graph WaveNet, mask-trained",deep,1.303,1.614,1.890,1.550,3.547,3.46
+PEMS-BAY,GWN (identity graph),deep,1.384,1.811,2.306,1.767,4.146,4.06
+PEMS-BAY,"GWN (identity graph), mask-trained",deep,1.385,1.814,2.311,1.770,4.155,4.07
 PEMS-BAY,GWN (learned only),deep,1.321,1.639,1.914,1.572,3.585,3.50
+PEMS-BAY,"GWN (learned only), mask-trained",deep,1.316,1.627,1.899,1.561,3.561,3.46
 PEMS-BAY,GWN none,deep,1.386,1.814,2.311,1.770,4.153,4.06
-PEMS-BAY,gwn_none_mask,deep,1.386,1.815,2.313,1.771,4.151,4.06
+PEMS-BAY,"GWN none, mask-trained",deep,1.386,1.815,2.313,1.771,4.151,4.06
 PEMS-BAY,GWN random,deep,1.337,1.662,1.948,1.593,3.645,3.58
-PEMS-BAY,gwn_random_matched,deep,1.335,1.656,1.939,1.588,3.625,3.54
+PEMS-BAY,GWN (matched random),deep,1.335,1.656,1.939,1.588,3.625,3.54
+PEMS-BAY,"GWN (matched random), mask-trained",deep,1.346,1.667,1.935,1.596,3.629,3.57
 PEMS-BAY,GWN (road only),deep,1.322,1.652,1.960,1.589,3.632,3.53
-PEMS-BAY,gwn_road_mask,deep,1.326,1.649,1.938,1.584,3.603,3.53
+PEMS-BAY,"GWN (road only), mask-trained",deep,1.326,1.649,1.938,1.584,3.603,3.53
 PEMS-BAY,LSTM,deep,1.386,1.815,2.314,1.771,4.147,4.08
-PEMS-BAY,lstm_mask,deep,1.389,1.820,2.320,1.776,4.149,4.09
+PEMS-BAY,"LSTM, mask-trained",deep,1.389,1.820,2.320,1.776,4.149,4.09
 PEMS-BAY,STGCN,deep,1.352,1.717,2.094,1.662,3.799,3.75
 PEMS-BAY,STID,deep,1.312,1.629,1.906,1.563,3.600,3.52
-PEMS-BAY,stid_compact,deep,1.349,1.681,1.984,1.613,3.646,3.64
-PEMS-BAY,stid_mask,deep,1.325,1.645,1.923,1.578,3.612,3.55
+PEMS-BAY,STID (compact),deep,1.349,1.681,1.984,1.613,3.646,3.64
+PEMS-BAY,"STID, mask-trained",deep,1.325,1.645,1.923,1.578,3.612,3.55
