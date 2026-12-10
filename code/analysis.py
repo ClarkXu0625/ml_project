@@ -37,7 +37,11 @@ ABLATION_MODELS = ["gwn_road", "gwn_learned", "gwn_both", "gwn_random", "gwn_non
 # methods without prediction files are skipped, so this is harmless for results/.
 FOLLOWUP_MODELS = ["gwn_random_matched", "gwn_identity", "stid_compact", "gwn_both_mask",
                    "gwn_road_mask", "gwn_none_mask", "stid_mask", "lstm_mask",
-                   "gwn_random_matched_mask", "gwn_learned_mask", "gwn_identity_mask"]
+                   "gwn_random_matched_mask", "gwn_learned_mask", "gwn_identity_mask",
+                   # round 3: rewired road graphs, graph controls in STGCN / DCRNN
+                   "gwn_rewire10", "gwn_rewire25", "gwn_rewire50",
+                   "stgcn_random_matched", "stgcn_identity",
+                   "dcrnn_random_matched", "dcrnn_identity"]
 
 
 def discover_preds(dataset: str) -> dict[str, list[str]]:

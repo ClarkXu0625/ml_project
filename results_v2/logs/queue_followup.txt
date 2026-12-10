@@ -56,3 +56,109 @@
 12-07 17:41:54 [beat ] 1 running, 0 queued, 23 ok, 0 failed, 1.2 h | gpu0 0/96GB x0 | gpu1 0/96GB x0 | gpu2 4/96GB x1 | gpu3 3/96GB x0
 12-07 17:42:24 [ok   ] pems-bay_gwn_learned_mask_s3 gpu2 70.8 min (rc=0)
 12-07 17:42:24 === done: 24 ok, 0 failed, 1.2 h ===
+12-08 16:50:07 start: 42 pending, gpus=[0, 1, 2, 3], results=/local/scratch/yxu90/GitHub/ml_project/results_v2, control={'max_per_gpu': 8, 'headroom_gb': 8.0}
+12-08 16:50:07 [start] pems-bay_dcrnn_identity_s1 gpu0 (gpu mem 0.0+0+8 of 96 GB; ours on gpu 1; 41 queued)
+12-08 16:50:07 [start] pems-bay_dcrnn_random_matched_s1 gpu1 (gpu mem 4.1+0+8 of 96 GB; ours on gpu 1; 40 queued)
+12-08 16:50:07 [start] pems-bay_dcrnn_identity_s2 gpu2 (gpu mem 0.0+0+8 of 96 GB; ours on gpu 1; 39 queued)
+12-08 16:50:07 [start] pems-bay_dcrnn_random_matched_s2 gpu3 (gpu mem 3.2+0+8 of 96 GB; ours on gpu 1; 38 queued)
+12-08 16:50:07 [start] pems-bay_dcrnn_identity_s3 gpu0 (gpu mem 0.0+8+8 of 96 GB; ours on gpu 2; 37 queued)
+12-08 16:50:07 [start] pems-bay_dcrnn_random_matched_s3 gpu1 (gpu mem 4.1+8+8 of 96 GB; ours on gpu 2; 36 queued)
+12-08 16:50:07 [start] metr-la_dcrnn_identity_s1 gpu2 (gpu mem 0.0+8+8 of 96 GB; ours on gpu 2; 35 queued)
+12-08 16:50:07 [start] metr-la_dcrnn_random_matched_s1 gpu3 (gpu mem 3.2+8+8 of 96 GB; ours on gpu 2; 34 queued)
+12-08 16:50:07 [start] metr-la_dcrnn_identity_s2 gpu0 (gpu mem 0.0+16+8 of 96 GB; ours on gpu 3; 33 queued)
+12-08 16:50:08 [start] metr-la_dcrnn_random_matched_s2 gpu1 (gpu mem 4.1+16+8 of 96 GB; ours on gpu 3; 32 queued)
+12-08 16:50:08 [start] metr-la_dcrnn_identity_s3 gpu2 (gpu mem 0.0+16+8 of 96 GB; ours on gpu 3; 31 queued)
+12-08 16:50:08 [start] metr-la_dcrnn_random_matched_s3 gpu3 (gpu mem 3.2+16+8 of 96 GB; ours on gpu 3; 30 queued)
+12-08 16:50:08 [start] pems-bay_gwn_rewire10_s1 gpu0 (gpu mem 0.0+24+5 of 96 GB; ours on gpu 4; 29 queued)
+12-08 16:50:08 [start] pems-bay_gwn_rewire25_s1 gpu1 (gpu mem 4.1+24+5 of 96 GB; ours on gpu 4; 28 queued)
+12-08 16:50:08 [start] pems-bay_gwn_rewire50_s1 gpu2 (gpu mem 0.0+24+5 of 96 GB; ours on gpu 4; 27 queued)
+12-08 16:50:08 [start] pems-bay_gwn_rewire10_s2 gpu3 (gpu mem 3.2+24+5 of 96 GB; ours on gpu 4; 26 queued)
+12-08 16:50:08 [start] pems-bay_gwn_rewire25_s2 gpu0 (gpu mem 0.0+29+5 of 96 GB; ours on gpu 5; 25 queued)
+12-08 16:50:08 [start] pems-bay_gwn_rewire50_s2 gpu1 (gpu mem 4.1+29+5 of 96 GB; ours on gpu 5; 24 queued)
+12-08 16:50:09 [start] pems-bay_gwn_rewire10_s3 gpu2 (gpu mem 0.0+29+5 of 96 GB; ours on gpu 5; 23 queued)
+12-08 16:50:09 [start] pems-bay_gwn_rewire25_s3 gpu3 (gpu mem 3.2+29+5 of 96 GB; ours on gpu 5; 22 queued)
+12-08 16:50:09 [start] pems-bay_gwn_rewire50_s3 gpu0 (gpu mem 0.0+34+5 of 96 GB; ours on gpu 6; 21 queued)
+12-08 16:50:10 [start] pems-bay_stgcn_identity_s1 gpu1 (gpu mem 4.1+34+5 of 96 GB; ours on gpu 6; 20 queued)
+12-08 16:50:10 [start] pems-bay_stgcn_random_matched_s1 gpu2 (gpu mem 0.0+34+5 of 96 GB; ours on gpu 6; 19 queued)
+12-08 16:50:10 [start] pems-bay_stgcn_identity_s2 gpu3 (gpu mem 3.2+34+5 of 96 GB; ours on gpu 6; 18 queued)
+12-08 16:50:10 [start] pems-bay_stgcn_random_matched_s2 gpu0 (gpu mem 0.0+39+5 of 96 GB; ours on gpu 7; 17 queued)
+12-08 16:50:11 [start] pems-bay_stgcn_identity_s3 gpu1 (gpu mem 4.1+39+5 of 96 GB; ours on gpu 7; 16 queued)
+12-08 16:50:11 [start] pems-bay_stgcn_random_matched_s3 gpu2 (gpu mem 0.1+39+5 of 96 GB; ours on gpu 7; 15 queued)
+12-08 16:50:11 [start] metr-la_gwn_rewire10_s1 gpu3 (gpu mem 4.3+39+5 of 96 GB; ours on gpu 7; 14 queued)
+12-08 16:50:12 [start] metr-la_gwn_rewire25_s1 gpu0 (gpu mem 1.2+44+5 of 96 GB; ours on gpu 8; 13 queued)
+12-08 16:50:12 [start] metr-la_gwn_rewire50_s1 gpu1 (gpu mem 4.7+44+5 of 96 GB; ours on gpu 8; 12 queued)
+12-08 16:50:13 [start] metr-la_gwn_rewire10_s2 gpu2 (gpu mem 2.0+44+5 of 96 GB; ours on gpu 8; 11 queued)
+12-08 16:50:13 [start] metr-la_gwn_rewire25_s2 gpu3 (gpu mem 7.8+44+5 of 96 GB; ours on gpu 8; 10 queued)
+12-08 16:50:23 [beat ] 32 running, 10 queued, 0 ok, 0 failed, 0.0 h | gpu0 18/96GB x8 | gpu1 22/96GB x8 | gpu2 17/96GB x8 | gpu3 20/96GB x8
+12-08 17:00:24 [beat ] 32 running, 10 queued, 0 ok, 0 failed, 0.2 h | gpu0 30/96GB x8 | gpu1 34/96GB x8 | gpu2 28/96GB x8 | gpu3 30/96GB x8
+12-08 17:10:24 [beat ] 32 running, 10 queued, 0 ok, 0 failed, 0.3 h | gpu0 30/96GB x8 | gpu1 29/96GB x8 | gpu2 28/96GB x8 | gpu3 30/96GB x8
+12-08 17:20:24 [beat ] 32 running, 10 queued, 0 ok, 0 failed, 0.5 h | gpu0 30/96GB x8 | gpu1 34/96GB x8 | gpu2 28/96GB x8 | gpu3 30/96GB x8
+12-08 17:30:24 [beat ] 32 running, 10 queued, 0 ok, 0 failed, 0.7 h | gpu0 30/96GB x8 | gpu1 29/96GB x8 | gpu2 28/96GB x8 | gpu3 30/96GB x8
+12-08 17:31:34 [ok   ] pems-bay_stgcn_identity_s2 gpu3 41.4 min (rc=0)
+12-08 17:31:34 [start] metr-la_gwn_rewire50_s2 gpu3 (gpu mem 26.8+0+5 of 96 GB; ours on gpu 8; 9 queued)
+12-08 17:33:04 [ok   ] metr-la_gwn_rewire10_s1 gpu3 42.9 min (rc=0)
+12-08 17:33:04 [start] metr-la_gwn_rewire10_s3 gpu3 (gpu mem 26.8+5+5 of 96 GB; ours on gpu 8; 8 queued)
+12-08 17:34:34 [ok   ] pems-bay_stgcn_identity_s3 gpu1 44.4 min (rc=0)
+12-08 17:34:34 [start] metr-la_gwn_rewire25_s3 gpu1 (gpu mem 25.8+0+5 of 96 GB; ours on gpu 8; 7 queued)
+12-08 17:38:34 [ok   ] metr-la_gwn_rewire10_s2 gpu2 48.4 min (rc=0)
+12-08 17:38:34 [start] metr-la_gwn_rewire50_s3 gpu2 (gpu mem 24.9+0+5 of 96 GB; ours on gpu 8; 6 queued)
+12-08 17:40:25 [beat ] 32 running, 6 queued, 4 ok, 0 failed, 0.8 h | gpu0 30/96GB x8 | gpu1 29/96GB x8 | gpu2 28/96GB x8 | gpu3 30/96GB x8
+12-08 17:42:45 [ok   ] metr-la_gwn_rewire50_s1 gpu1 52.5 min (rc=0)
+12-08 17:42:45 [start] metr-la_stgcn_identity_s1 gpu1 (gpu mem 25.8+0+5 of 96 GB; ours on gpu 8; 5 queued)
+12-08 17:45:05 [ok   ] metr-la_gwn_rewire25_s1 gpu0 54.9 min (rc=0)
+12-08 17:45:05 [start] metr-la_stgcn_random_matched_s1 gpu0 (gpu mem 27.1+0+5 of 96 GB; ours on gpu 8; 4 queued)
+12-08 17:50:25 [beat ] 32 running, 4 queued, 6 ok, 0 failed, 1.0 h | gpu0 30/96GB x8 | gpu1 28/96GB x8 | gpu2 28/96GB x8 | gpu3 30/96GB x8
+12-08 17:53:25 [ok   ] metr-la_gwn_rewire25_s2 gpu3 63.2 min (rc=0)
+12-08 17:53:25 [start] metr-la_stgcn_identity_s2 gpu3 (gpu mem 26.8+0+5 of 96 GB; ours on gpu 8; 3 queued)
+12-08 17:54:45 [ok   ] pems-bay_stgcn_identity_s1 gpu1 64.6 min (rc=0)
+12-08 17:54:45 [start] metr-la_stgcn_random_matched_s2 gpu1 (gpu mem 24.8+0+5 of 96 GB; ours on gpu 8; 2 queued)
+12-08 17:57:55 [ok   ] metr-la_stgcn_identity_s1 gpu1 15.2 min (rc=0)
+12-08 17:57:55 [start] metr-la_stgcn_identity_s3 gpu1 (gpu mem 24.8+0+5 of 96 GB; ours on gpu 8; 1 queued)
+12-08 18:00:25 [beat ] 32 running, 1 queued, 9 ok, 0 failed, 1.2 h | gpu0 30/96GB x8 | gpu1 27/96GB x8 | gpu2 28/96GB x8 | gpu3 29/96GB x8
+12-08 18:05:55 [ok   ] metr-la_dcrnn_identity_s2 gpu0 75.8 min (rc=0)
+12-08 18:05:55 [start] metr-la_stgcn_random_matched_s3 gpu0 (gpu mem 27.0+0+5 of 96 GB; ours on gpu 8; 0 queued)
+12-08 18:07:25 [ok   ] metr-la_gwn_rewire10_s3 gpu3 34.4 min (rc=0)
+12-08 18:08:15 [ok   ] metr-la_gwn_rewire50_s2 gpu3 36.7 min (rc=0)
+12-08 18:10:26 [beat ] 30 running, 0 queued, 12 ok, 0 failed, 1.3 h | gpu0 30/96GB x8 | gpu1 27/96GB x8 | gpu2 28/96GB x8 | gpu3 24/96GB x6
+12-08 18:10:36 [ok   ] metr-la_dcrnn_identity_s1 gpu2 80.5 min (rc=0)
+12-08 18:11:06 [ok   ] metr-la_gwn_rewire25_s3 gpu1 36.5 min (rc=0)
+12-08 18:13:06 [ok   ] metr-la_stgcn_identity_s2 gpu3 19.7 min (rc=0)
+12-08 18:17:26 [ok   ] metr-la_gwn_rewire50_s3 gpu2 38.9 min (rc=0)
+12-08 18:18:26 [ok   ] metr-la_dcrnn_identity_s3 gpu2 88.3 min (rc=0)
+12-08 18:19:36 [ok   ] metr-la_stgcn_identity_s3 gpu1 21.7 min (rc=0)
+12-08 18:20:26 [beat ] 24 running, 0 queued, 18 ok, 0 failed, 1.5 h | gpu0 30/96GB x8 | gpu1 22/96GB x6 | gpu2 20/96GB x5 | gpu3 21/96GB x5
+12-08 18:23:06 [ok   ] metr-la_stgcn_random_matched_s1 gpu0 38.0 min (rc=0)
+12-08 18:24:36 [ok   ] pems-bay_stgcn_random_matched_s1 gpu2 94.4 min (rc=0)
+12-08 18:27:46 [ok   ] metr-la_stgcn_random_matched_s2 gpu1 33.0 min (rc=0)
+12-08 18:30:26 [beat ] 21 running, 0 queued, 21 ok, 0 failed, 1.7 h | gpu0 27/96GB x7 | gpu1 19/96GB x5 | gpu2 16/96GB x4 | gpu3 21/96GB x5
+12-08 18:31:16 [ok   ] pems-bay_stgcn_random_matched_s3 gpu2 101.1 min (rc=0)
+12-08 18:34:16 [ok   ] pems-bay_gwn_rewire10_s3 gpu2 104.1 min (rc=0)
+12-08 18:34:26 [ok   ] metr-la_stgcn_random_matched_s3 gpu0 28.5 min (rc=0)
+12-08 18:36:16 [ok   ] pems-bay_gwn_rewire10_s1 gpu0 106.1 min (rc=0)
+12-08 18:38:56 [ok   ] pems-bay_dcrnn_identity_s1 gpu0 108.8 min (rc=0)
+12-08 18:40:26 [beat ] 16 running, 0 queued, 26 ok, 0 failed, 1.8 h | gpu0 16/96GB x4 | gpu1 19/96GB x5 | gpu2 8/96GB x2 | gpu3 21/96GB x5
+12-08 18:40:56 [ok   ] pems-bay_gwn_rewire10_s2 gpu3 110.8 min (rc=0)
+12-08 18:43:26 [ok   ] pems-bay_stgcn_random_matched_s2 gpu0 113.3 min (rc=0)
+12-08 18:44:16 [ok   ] pems-bay_gwn_rewire50_s1 gpu2 114.1 min (rc=0)
+12-08 18:48:16 [ok   ] pems-bay_gwn_rewire50_s2 gpu1 118.1 min (rc=0)
+12-08 18:48:56 [ok   ] pems-bay_gwn_rewire50_s3 gpu0 118.8 min (rc=0)
+12-08 18:49:56 [ok   ] metr-la_dcrnn_random_matched_s3 gpu3 119.8 min (rc=0)
+12-08 18:50:26 [beat ] 10 running, 0 queued, 32 ok, 0 failed, 2.0 h | gpu0 8/96GB x2 | gpu1 15/96GB x4 | gpu2 4/96GB x1 | gpu3 14/96GB x3
+12-08 18:50:36 [ok   ] pems-bay_dcrnn_identity_s2 gpu2 120.5 min (rc=0)
+12-08 18:51:06 [ok   ] pems-bay_gwn_rewire25_s2 gpu0 121.0 min (rc=0)
+12-08 18:52:36 [ok   ] pems-bay_gwn_rewire25_s3 gpu3 122.5 min (rc=0)
+12-08 18:55:16 [ok   ] metr-la_dcrnn_random_matched_s1 gpu3 125.2 min (rc=0)
+12-08 18:56:56 [ok   ] pems-bay_dcrnn_identity_s3 gpu0 126.8 min (rc=0)
+12-08 19:00:27 [beat ] 5 running, 0 queued, 37 ok, 0 failed, 2.2 h | gpu0 0/96GB x0 | gpu1 15/96GB x4 | gpu2 0/96GB x0 | gpu3 7/96GB x1
+12-08 19:00:57 [ok   ] pems-bay_gwn_rewire25_s1 gpu1 130.8 min (rc=0)
+12-08 19:06:37 [ok   ] metr-la_dcrnn_random_matched_s2 gpu1 136.5 min (rc=0)
+12-08 19:10:27 [beat ] 3 running, 0 queued, 39 ok, 0 failed, 2.3 h | gpu0 0/96GB x0 | gpu1 8/96GB x2 | gpu2 0/96GB x0 | gpu3 7/96GB x1
+12-08 19:20:27 [beat ] 3 running, 0 queued, 39 ok, 0 failed, 2.5 h | gpu0 0/96GB x0 | gpu1 8/96GB x2 | gpu2 0/96GB x0 | gpu3 7/96GB x1
+12-08 19:29:47 [ok   ] pems-bay_dcrnn_random_matched_s2 gpu3 159.7 min (rc=0)
+12-08 19:30:27 [beat ] 2 running, 0 queued, 40 ok, 0 failed, 2.7 h | gpu0 0/96GB x0 | gpu1 8/96GB x2 | gpu2 0/96GB x0 | gpu3 3/96GB x0
+12-08 19:40:27 [beat ] 2 running, 0 queued, 40 ok, 0 failed, 2.8 h | gpu0 0/96GB x0 | gpu1 8/96GB x2 | gpu2 0/96GB x0 | gpu3 3/96GB x0
+12-08 19:50:28 [beat ] 2 running, 0 queued, 40 ok, 0 failed, 3.0 h | gpu0 0/96GB x0 | gpu1 8/96GB x2 | gpu2 0/96GB x0 | gpu3 3/96GB x0
+12-08 19:57:08 [ok   ] pems-bay_dcrnn_random_matched_s1 gpu1 187.0 min (rc=0)
+12-08 20:00:28 [beat ] 1 running, 0 queued, 41 ok, 0 failed, 3.2 h | gpu0 0/96GB x0 | gpu1 4/96GB x1 | gpu2 0/96GB x0 | gpu3 3/96GB x0
+12-08 20:04:28 [ok   ] pems-bay_dcrnn_random_matched_s3 gpu1 194.3 min (rc=0)
+12-08 20:04:28 === done: 42 ok, 0 failed, 3.2 h ===

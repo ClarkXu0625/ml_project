@@ -26,6 +26,7 @@ from common import CKPT_DIR, IN_DIM, IN_STEPS, OUT_STEPS, TABLE_DIR
 from datasets import TrafficData
 from metrics import masked_metrics, per_horizon_metrics
 from models import build_model
+from models.gwn import static_graph
 
 # The first study evaluated gwn_road, gwn_none, stid and lstm (seed 1 only).
 # The follow-up evaluates every trained deep model, every seed, and the variants
@@ -74,8 +75,17 @@ def load_trained(dataset: str, spec: dict, device: str, seed: int = 1, data: Tra
     kwargs.pop("graph_mode", None) if spec["model"] != "gwn" else None
     if spec["model"] == "gwn":
         kwargs["graph_mode"] = spec.get("graph_mode", "road")
+    adj = torch.from_numpy(data.adj)
+    if spec["model"] in ("stgcn", "dcrnn"):
+        # graph controls: rebuild the adjacency the checkpoint was trained on (the
+        # derived Laplacian / supports are not stored in the checkpoint)
+        gm = ckpt.get("args", {}).get("graph_mode") or None
+        if gm != spec.get("graph_mode"):
+            raise ValueError(f"{tag}: checkpoint graph_mode {gm} != {spec.get('graph_mode')}")
+        if gm:
+            adj = static_graph(adj, gm, ckpt["args"]["seed"])
     model = build_model(spec["model"], data.num_nodes, IN_STEPS, OUT_STEPS, IN_DIM,
-                        adj=torch.from_numpy(data.adj), seed=ckpt["args"].get("seed", 1), **kwargs)
+                        adj=adj, seed=ckpt["args"].get("seed", 1), **kwargs)
     saved_gm = ckpt.get("model_kwargs", {}).get("graph_mode")
     if spec["model"] == "gwn" and saved_gm and saved_gm != kwargs["graph_mode"]:
         raise ValueError(f"{tag}: checkpoint graph_mode {saved_gm} != {kwargs['graph_mode']}")

@@ -6,6 +6,8 @@ results stay untouched:
   * every deep model, 3 seeds, epoch cap 200 (early stopping patience 10)
   * STID as published (``stid``) and our earlier compact STID (``stid_compact``)
   * Graph WaveNet with seven graph modes, incl. ``random_matched`` and ``identity``
+  * round 3: GWN with partly rewired road graphs (``rewire10/25/50``), and STGCN /
+    DCRNN with the ``random_matched`` and ``identity`` graphs
   * input-masking-trained variants (``--train-mask-max 0.5``) of gwn_both,
     gwn_road, gwn_none, stid, lstm, gwn_random_matched, gwn_learned, gwn_identity
 
@@ -49,6 +51,12 @@ DEEP = [("dcrnn", None), ("gwn", "both"), ("gwn", "learned"), ("gwn", "road"),
 MASKED = [("gwn", "both"), ("gwn", "road"), ("gwn", "none"), ("stid", None), ("lstm", None),
           # round 2: attribute outage robustness (road vs random vs learned vs self-only)
           ("gwn", "random_matched"), ("gwn", "learned"), ("gwn", "identity")]
+
+# round 3 (reviewer feedback): partially rewired road graphs for GWN, and the graph
+# controls (matched random, identity) on the other two graph models
+DEEP += [("gwn", "rewire10"), ("gwn", "rewire25"), ("gwn", "rewire50"),
+         ("stgcn", "random_matched"), ("stgcn", "identity"),
+         ("dcrnn", "random_matched"), ("dcrnn", "identity")]
 
 # Rough relative cost (minutes per run on the original RTX 4060 Ti) -- only used to
 # start the longest jobs first so the tail of the night is short.

@@ -1,0 +1,49 @@
+[metr-la] random p=0.5 gwn_both_mask: mae=3.0877
+[metr-la] random p=0.5 gwn_random_matched_mask: mae=3.2254
+[metr-la] random p=0.5 gwn_road_mask: mae=3.1270
+[metr-la] random p=0.5 stid_mask: mae=3.2687
+[metr-la] random all      gwn_random_matched_mask vs stid_mask: -1.3% [-2.0, -0.7] p=0.00032
+[metr-la] random all      gwn_road_mask vs stid_mask: -4.3% [-5.2, -3.6] p=1.2e-07
+[metr-la] random all      gwn_both_mask vs stid_mask: -5.5% [-6.5, -4.7] p=1.2e-07
+[metr-la] random all      gwn_random_matched_mask vs gwn_road_mask: +3.1% [+2.7, +3.6] p=1.2e-07
+[metr-la] outage p=0.5 gwn_both_mask: mae=3.1946
+[metr-la] outage p=0.5 gwn_random_matched_mask: mae=3.4449
+[metr-la] outage p=0.5 gwn_road_mask: mae=3.2661
+[metr-la] outage p=0.5 stid_mask: mae=3.5413
+[metr-la] outage all      gwn_random_matched_mask vs stid_mask: -2.7% [-3.9, -1.6] p=0.00021
+[metr-la] outage silenced gwn_random_matched_mask vs stid_mask: -4.9% [-6.8, -3.0] p=0.00011
+[metr-la] outage live     gwn_random_matched_mask vs stid_mask: -0.1% [-0.5, +0.3] p=0.42
+[metr-la] outage all      gwn_road_mask vs stid_mask: -7.8% [-9.3, -6.4] p=1.2e-07
+[metr-la] outage silenced gwn_road_mask vs stid_mask: -12.9% [-15.2, -10.7] p=1.2e-07
+[metr-la] outage live     gwn_road_mask vs stid_mask: -1.7% [-2.2, -1.3] p=1.2e-07
+[metr-la] outage all      gwn_both_mask vs stid_mask: -9.8% [-11.4, -8.3] p=1.2e-07
+[metr-la] outage silenced gwn_both_mask vs stid_mask: -15.6% [-18.0, -13.4] p=1.2e-07
+[metr-la] outage live     gwn_both_mask vs stid_mask: -3.0% [-3.6, -2.5] p=1.2e-07
+[metr-la] outage all      gwn_random_matched_mask vs gwn_road_mask: +5.5% [+4.6, +6.3] p=1.2e-07
+[metr-la] outage silenced gwn_random_matched_mask vs gwn_road_mask: +9.2% [+7.9, +10.5] p=1.2e-07
+[metr-la] outage live     gwn_random_matched_mask vs gwn_road_mask: +1.7% [+1.3, +2.1] p=2.4e-07
+[pems-bay] random p=0.5 gwn_both_mask: mae=1.6502
+[pems-bay] random p=0.5 gwn_random_matched_mask: mae=1.7192
+[pems-bay] random p=0.5 gwn_road_mask: mae=1.7029
+[pems-bay] random p=0.5 stid_mask: mae=1.7210
+[pems-bay] random all      gwn_random_matched_mask vs stid_mask: -0.1% [-1.2, +0.7] p=0.15
+[pems-bay] random all      gwn_road_mask vs stid_mask: -1.1% [-2.3, -0.2] p=0.02
+[pems-bay] random all      gwn_both_mask vs stid_mask: -4.1% [-5.6, -3.1] p=1.5e-11
+[pems-bay] random all      gwn_random_matched_mask vs gwn_road_mask: +1.0% [+0.7, +1.2] p=1.3e-08
+[pems-bay] outage p=0.5 gwn_both_mask: mae=1.9102
+[pems-bay] outage p=0.5 gwn_random_matched_mask: mae=2.0198
+[pems-bay] outage p=0.5 gwn_road_mask: mae=2.0636
+[pems-bay] outage p=0.5 stid_mask: mae=2.0599
+[pems-bay] outage all      gwn_random_matched_mask vs stid_mask: -1.9% [-5.3, +0.2] p=0.87
+[pems-bay] outage silenced gwn_random_matched_mask vs stid_mask: -4.1% [-9.0, -0.8] p=0.07
+[pems-bay] outage live     gwn_random_matched_mask vs stid_mask: +1.5% [+1.1, +1.9] p=5.4e-08
+[pems-bay] outage all      gwn_road_mask vs stid_mask: +0.2% [-3.4, +2.6] p=0.0035
+[pems-bay] outage silenced gwn_road_mask vs stid_mask: -0.6% [-6.0, +3.1] p=0.026
+[pems-bay] outage live     gwn_road_mask vs stid_mask: +1.5% [+1.1, +1.9] p=1.1e-07
+[pems-bay] outage all      gwn_both_mask vs stid_mask: -7.3% [-11.0, -4.8] p=4.4e-11
+[pems-bay] outage silenced gwn_both_mask vs stid_mask: -11.2% [-16.6, -7.4] p=4.4e-11
+[pems-bay] outage live     gwn_both_mask vs stid_mask: -0.9% [-1.7, -0.3] p=0.00038
+[pems-bay] outage all      gwn_random_matched_mask vs gwn_road_mask: -2.1% [-2.5, -1.7] p=1.5e-10
+[pems-bay] outage silenced gwn_random_matched_mask vs gwn_road_mask: -3.5% [-4.0, -2.9] p=1.5e-11
+[pems-bay] outage live     gwn_random_matched_mask vs gwn_road_mask: +0.0% [-0.3, +0.3] p=0.94
+wrote 32 rows -> /local/scratch/yxu90/GitHub/ml_project/results_v2/tables/robust_significance.csv

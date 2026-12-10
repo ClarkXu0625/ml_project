@@ -4,26 +4,26 @@
 
 ## 1. What was run
 
-134 runs, 134 unique tags.
+176 runs, 176 unique tags.
 
 | dataset | family | model | runs |
 |---|---|---|---|
-| metr-la | deep | dcrnn | 3 |
+| metr-la | deep | dcrnn | 9 |
 | metr-la | deep | dlinear | 3 |
-| metr-la | deep | gwn | 39 |
+| metr-la | deep | gwn | 48 |
 | metr-la | deep | lstm | 6 |
-| metr-la | deep | stgcn | 3 |
+| metr-la | deep | stgcn | 9 |
 | metr-la | deep | stid | 6 |
 | metr-la | deep | stid_compact | 3 |
 | metr-la | lightgbm | lightgbm | 1 |
 | metr-la | lightgbm | lightgbm_neighbor | 1 |
 | metr-la | simple | hist_avg | 1 |
 | metr-la | simple | last_value | 1 |
-| pems-bay | deep | dcrnn | 3 |
+| pems-bay | deep | dcrnn | 9 |
 | pems-bay | deep | dlinear | 3 |
-| pems-bay | deep | gwn | 39 |
+| pems-bay | deep | gwn | 48 |
 | pems-bay | deep | lstm | 6 |
-| pems-bay | deep | stgcn | 3 |
+| pems-bay | deep | stgcn | 9 |
 | pems-bay | deep | stid | 6 |
 | pems-bay | deep | stid_compact | 3 |
 | pems-bay | lightgbm | lightgbm | 1 |
@@ -42,6 +42,8 @@
 | lightgbm | lightgbm | 2.940 | 3.439 | 4.016 | 3.465 | 6.976 | 10.28 | 1 |
 | lightgbm_neighbor | lightgbm | 2.913 | 3.415 | 3.990 | 3.440 | 6.868 | 10.11 | 1 |
 | dcrnn | deep | 2.776 | 3.158 | 3.663 | 3.199 | 6.440 | 9.02 | 3 |
+| dcrnn_identity | deep | 2.967 | 3.548 | 4.387 | 3.634 | 7.325 | 10.43 | 3 |
+| dcrnn_random_matched | deep | 2.868 | 3.254 | 3.697 | 3.273 | 6.756 | 9.40 | 3 |
 | dlinear | deep | 3.282 | 3.991 | 5.136 | 4.137 | 7.955 | 11.52 | 3 |
 | gwn_both | deep | 2.705 | 3.065 | 3.450 | 3.073 | 6.200 | 8.51 | 3 |
 | gwn_both_mask | deep | 2.692 | 3.031 | 3.407 | 3.043 | 6.140 | 8.36 | 3 |
@@ -54,11 +56,16 @@
 | gwn_random | deep | 2.830 | 3.208 | 3.580 | 3.206 | 6.521 | 9.06 | 3 |
 | gwn_random_matched | deep | 2.829 | 3.209 | 3.586 | 3.208 | 6.540 | 9.12 | 3 |
 | gwn_random_matched_mask | deep | 2.811 | 3.165 | 3.493 | 3.156 | 6.439 | 8.95 | 3 |
+| gwn_rewire10 | deep | 2.760 | 3.141 | 3.572 | 3.158 | 6.326 | 8.75 | 3 |
+| gwn_rewire25 | deep | 2.778 | 3.162 | 3.592 | 3.177 | 6.387 | 8.89 | 3 |
+| gwn_rewire50 | deep | 2.812 | 3.201 | 3.612 | 3.208 | 6.474 | 9.00 | 3 |
 | gwn_road | deep | 2.741 | 3.122 | 3.563 | 3.142 | 6.288 | 8.75 | 3 |
 | gwn_road_mask | deep | 2.708 | 3.055 | 3.444 | 3.069 | 6.184 | 8.55 | 3 |
 | lstm | deep | 2.982 | 3.566 | 4.369 | 3.639 | 7.310 | 10.64 | 3 |
 | lstm_mask | deep | 2.973 | 3.555 | 4.360 | 3.629 | 7.289 | 10.58 | 3 |
 | stgcn | deep | 2.879 | 3.344 | 3.914 | 3.379 | 6.754 | 9.67 | 3 |
+| stgcn_identity | deep | 2.994 | 3.584 | 4.401 | 3.660 | 7.355 | 10.64 | 3 |
+| stgcn_random_matched | deep | 2.940 | 3.418 | 3.996 | 3.451 | 6.938 | 9.96 | 3 |
 | stid | deep | 2.800 | 3.166 | 3.535 | 3.167 | 6.532 | 9.28 | 3 |
 | stid_compact | deep | 2.851 | 3.212 | 3.606 | 3.223 | 6.534 | 9.36 | 3 |
 | stid_mask | deep | 2.807 | 3.173 | 3.548 | 3.176 | 6.526 | 9.21 | 3 |
@@ -72,6 +79,8 @@
 | lightgbm | lightgbm | 1.400 | 1.817 | 2.227 | 1.815 | 4.063 | 4.27 | 1 |
 | lightgbm_neighbor | lightgbm | 1.396 | 1.811 | 2.220 | 1.809 | 4.034 | 4.23 | 1 |
 | dcrnn | deep | 1.370 | 1.709 | 2.051 | 1.710 | 3.750 | 3.85 | 3 |
+| dcrnn_identity | deep | 1.383 | 1.816 | 2.329 | 1.843 | 4.199 | 4.21 | 3 |
+| dcrnn_random_matched | deep | 1.413 | 1.762 | 2.118 | 1.764 | 3.883 | 3.99 | 3 |
 | dlinear | deep | 1.580 | 2.143 | 2.965 | 2.229 | 4.986 | 4.97 | 3 |
 | gwn_both | deep | 1.302 | 1.618 | 1.898 | 1.606 | 3.584 | 3.59 | 3 |
 | gwn_both_mask | deep | 1.303 | 1.614 | 1.890 | 1.602 | 3.575 | 3.58 | 3 |
@@ -84,11 +93,16 @@
 | gwn_random | deep | 1.337 | 1.662 | 1.948 | 1.649 | 3.679 | 3.71 | 3 |
 | gwn_random_matched | deep | 1.335 | 1.656 | 1.939 | 1.643 | 3.663 | 3.68 | 3 |
 | gwn_random_matched_mask | deep | 1.346 | 1.667 | 1.935 | 1.649 | 3.663 | 3.70 | 3 |
+| gwn_rewire10 | deep | 1.320 | 1.640 | 1.935 | 1.631 | 3.625 | 3.65 | 3 |
+| gwn_rewire25 | deep | 1.321 | 1.641 | 1.932 | 1.631 | 3.636 | 3.66 | 3 |
+| gwn_rewire50 | deep | 1.329 | 1.649 | 1.939 | 1.639 | 3.650 | 3.68 | 3 |
 | gwn_road | deep | 1.322 | 1.652 | 1.960 | 1.644 | 3.659 | 3.67 | 3 |
 | gwn_road_mask | deep | 1.326 | 1.649 | 1.938 | 1.638 | 3.633 | 3.66 | 3 |
 | lstm | deep | 1.386 | 1.815 | 2.314 | 1.838 | 4.160 | 4.25 | 3 |
 | lstm_mask | deep | 1.389 | 1.820 | 2.320 | 1.843 | 4.162 | 4.26 | 3 |
 | stgcn | deep | 1.352 | 1.717 | 2.094 | 1.721 | 3.822 | 3.90 | 3 |
+| stgcn_identity | deep | 1.392 | 1.826 | 2.334 | 1.851 | 4.183 | 4.27 | 3 |
+| stgcn_random_matched | deep | 1.373 | 1.750 | 2.150 | 1.758 | 3.895 | 4.00 | 3 |
 | stid | deep | 1.312 | 1.629 | 1.906 | 1.616 | 3.629 | 3.64 | 3 |
 | stid_compact | deep | 1.349 | 1.681 | 1.984 | 1.671 | 3.689 | 3.78 | 3 |
 | stid_mask | deep | 1.325 | 1.645 | 1.923 | 1.631 | 3.641 | 3.68 | 3 |

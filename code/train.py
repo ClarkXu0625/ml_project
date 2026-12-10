@@ -27,6 +27,7 @@ from common import (CKPT_DIR, IN_DIM, IN_STEPS, LOG_DIR, OUT_STEPS, PRED_DIR,
 from datasets import TrafficData
 from metrics import masked_metrics, per_horizon_metrics
 from models import build_model
+from models.gwn import static_graph
 
 MODEL_DEFAULTS = {
     "lstm": dict(hidden=64, num_layers=2, dropout=0.1),
@@ -54,7 +55,8 @@ def parse_args(argv=None):
     p.add_argument("--patience", type=int, default=10)
     p.add_argument("--grad-clip", type=float, default=5.0)
     p.add_argument("--graph-mode", default=None,
-                   help="for gwn: road/learned/both/random/random_matched/identity/none")
+                   help="for gwn: road/learned/both/random/random_matched/identity/none/rewireXX; "
+                        "for stgcn/dcrnn: road/random_matched/identity/rewireXX")
     p.add_argument("--train-mask-max", type=float, default=0.0,
                    help="input-masking augmentation: each training sample is corrupted with "
                         "p ~ U(0, max), as random dropout or whole-sensor outage (50/50); 0 = off")
@@ -151,6 +153,11 @@ def train(args) -> dict:
     kwargs = dict(MODEL_DEFAULTS.get(args.model, {}))
     if args.model == "gwn":
         kwargs["graph_mode"] = args.graph_mode or "road"
+    elif args.model in ("stgcn", "dcrnn"):
+        if args.graph_mode:
+            adj = static_graph(adj, args.graph_mode, args.seed)
+    elif args.graph_mode:
+        raise ValueError(f"--graph-mode is not supported for {args.model}")
     if args.model == "dcrnn" and "teacher_forcing" not in kwargs:
         kwargs["teacher_forcing"] = 0.5
     model = build_model(args.model, data.num_nodes, IN_STEPS, OUT_STEPS, IN_DIM,

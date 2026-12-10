@@ -15,6 +15,9 @@ central ablation of the project:
   random_matched : only a fixed random graph with exactly the road graph's number of
              off-diagonal edges, carrying a random permutation of the road graph's
              edge weights and the road graph's diagonal (follow-up control)
+  rewireXX : the road graph with XX% of its off-diagonal edges (with their weights)
+             moved to random positions that are not road edges; XX in REWIRE_LEVELS.
+             Between road (0%) and random_matched (100%) (follow-up control)
   identity : "no spatial mixing" control matched to road/random: the same diffusion
              layers, parameter count, initialisation and dropout (two supports), but
              both supports are the identity, so every sensor only sees itself.
@@ -28,7 +31,9 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-GRAPH_MODES = ("road", "learned", "both", "random", "random_matched", "identity", "none")
+REWIRE_LEVELS = (10, 25, 50)
+GRAPH_MODES = ("road", "learned", "both", "random", "random_matched", "identity", "none") + \
+    tuple(f"rewire{k}" for k in REWIRE_LEVELS)
 
 
 def random_walk_matrix(a: torch.Tensor, self_loops: bool = True) -> torch.Tensor:
@@ -59,6 +64,50 @@ def matched_random_graph(adj: torch.Tensor, seed: int) -> torch.Tensor:
     rnd = rnd.view(n, n)
     rnd = rnd + torch.diag(torch.diagonal(adj))
     return rnd
+
+
+def rewired_road_graph(adj: torch.Tensor, frac: float, seed: int) -> torch.Tensor:
+    """Road graph with a fraction ``frac`` of its off-diagonal edges rewired.
+
+    ``round(frac * E)`` of the E off-diagonal edges are picked at random and moved,
+    each keeping its weight, to distinct random off-diagonal positions that are not
+    road edges. The rest of the road graph and its diagonal are kept, so the edge
+    count and the weight distribution do not change.
+    """
+    n = adj.size(0)
+    off = ~torch.eye(n, dtype=torch.bool)
+    is_edge = (adj > 0).flatten()
+    offf = off.flatten()
+    edges = (offf & is_edge).nonzero().squeeze(1)
+    empty = (offf & ~is_edge).nonzero().squeeze(1)
+    k = int(round(frac * edges.numel()))
+    g = torch.Generator().manual_seed(seed)
+    move = edges[torch.randperm(edges.numel(), generator=g)[:k]]
+    dest = empty[torch.randperm(empty.numel(), generator=g)[:k]]
+    flat = adj.flatten().clone()
+    w = flat[move].clone()
+    flat[move] = 0
+    flat[dest] = w
+    return flat.view(n, n)
+
+
+def static_graph(adj: torch.Tensor, mode: str, seed: int) -> torch.Tensor:
+    """Fixed adjacency used by STGCN/DCRNN for the graph controls.
+
+    road: unchanged; random_matched / rewireXX: as for Graph WaveNet; identity: only
+    the diagonal is kept, so after the models' own normalisation every sensor sees
+    only itself (DCRNN supports become I; the STGCN Laplacian becomes 0).
+    """
+    adj = adj.float().clone()
+    if mode == "road":
+        return adj
+    if mode == "random_matched":
+        return matched_random_graph(adj, seed)
+    if mode.startswith("rewire") and mode in GRAPH_MODES:
+        return rewired_road_graph(adj, int(mode[len("rewire"):]) / 100.0, seed)
+    if mode == "identity":
+        return torch.diag(torch.diagonal(adj))
+    raise ValueError(f"graph mode {mode!r} is not available for fixed-graph models")
 
 
 class _DiffusionConv(nn.Module):
@@ -121,6 +170,9 @@ class GraphWaveNet(nn.Module):
             static = [p, p.t()]
         elif graph_mode == "random_matched":
             p = random_walk_matrix(matched_random_graph(adj, seed), self_loops=True)
+            static = [p, p.t()]
+        elif graph_mode.startswith("rewire"):
+            p = random_walk_matrix(static_graph(adj, graph_mode, seed), self_loops=True)
             static = [p, p.t()]
         elif graph_mode == "identity":
             eye = torch.eye(num_nodes)

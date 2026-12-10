@@ -46,6 +46,12 @@ PAIRS = [
     ("gwn_both_mask", "gwn_both"),              # cost of masking augmentation on clean data
     ("gwn_road_mask", "gwn_road"),
     ("dcrnn", "stid"),
+    # round 3: dose-response of rewiring, and the graph controls in STGCN / DCRNN
+    ("gwn_road", "gwn_rewire10"), ("gwn_road", "gwn_rewire25"), ("gwn_road", "gwn_rewire50"),
+    ("stgcn", "stgcn_random_matched"), ("stgcn", "stgcn_identity"),
+    ("stgcn_random_matched", "stgcn_identity"),
+    ("dcrnn", "dcrnn_random_matched"), ("dcrnn", "dcrnn_identity"),
+    ("dcrnn_random_matched", "dcrnn_identity"),
 ]
 N_BOOT = 2000
 

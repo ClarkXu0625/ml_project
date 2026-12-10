@@ -1,0 +1,286 @@
+12-09 14:02:53 post-processing round 3 in /local/scratch/yxu90/GitHub/ml_project/results_v2
+12-09 14:02:53 aggregate.py
+
+### metr-la (MAE, mean over seeds)
+
+| method | family | 15 min | 30 min | 60 min | avg (15/30/60) | all 12 |
+|---|---|---|---|---|---|---|
+| hist_avg | simple | 4.186 | 4.186 | 4.187 | 4.186 | 4.186 |
+| last_value | simple | 5.674 | 6.202 | 7.123 | 6.333 | 6.254 |
+| lightgbm | lightgbm | 2.940 | 3.439 | 4.016 | 3.465 | 3.391 |
+| lightgbm_neighbor | lightgbm | 2.913 | 3.415 | 3.990 | 3.440 | 3.367 |
+| dcrnn | deep | 2.776 | 3.158 | 3.663 | 3.199 | 3.136 |
+| dcrnn_identity | deep | 2.967 | 3.548 | 4.387 | 3.634 | 3.541 |
+| dcrnn_random_matched | deep | 2.868 | 3.254 | 3.697 | 3.273 | 3.212 |
+| dlinear | deep | 3.282 | 3.991 | 5.136 | 4.137 | 4.023 |
+| gwn_both | deep | 2.705 | 3.065 | 3.450 | 3.073 | 3.018 |
+| gwn_both_mask | deep | 2.692 | 3.031 | 3.407 | 3.043 | 2.989 |
+| gwn_identity | deep | 2.967 | 3.547 | 4.348 | 3.621 | 3.531 |
+| gwn_identity_mask | deep | 2.969 | 3.549 | 4.354 | 3.624 | 3.535 |
+| gwn_learned | deep | 2.757 | 3.100 | 3.464 | 3.107 | 3.050 |
+| gwn_learned_mask | deep | 2.717 | 3.048 | 3.418 | 3.061 | 3.006 |
+| gwn_none | deep | 2.974 | 3.557 | 4.360 | 3.630 | 3.541 |
+| gwn_none_mask | deep | 2.966 | 3.544 | 4.345 | 3.618 | 3.530 |
+| gwn_random | deep | 2.830 | 3.208 | 3.580 | 3.206 | 3.145 |
+| gwn_random_matched | deep | 2.829 | 3.209 | 3.586 | 3.208 | 3.146 |
+| gwn_random_matched_mask | deep | 2.811 | 3.165 | 3.493 | 3.156 | 3.099 |
+| gwn_rewire10 | deep | 2.760 | 3.141 | 3.572 | 3.158 | 3.096 |
+| gwn_rewire25 | deep | 2.778 | 3.162 | 3.592 | 3.177 | 3.115 |
+| gwn_rewire50 | deep | 2.812 | 3.201 | 3.612 | 3.208 | 3.146 |
+| gwn_road | deep | 2.741 | 3.122 | 3.563 | 3.142 | 3.081 |
+| gwn_road_mask | deep | 2.708 | 3.055 | 3.444 | 3.069 | 3.013 |
+| lstm | deep | 2.982 | 3.566 | 4.369 | 3.639 | 3.549 |
+| lstm_mask | deep | 2.973 | 3.555 | 4.360 | 3.629 | 3.540 |
+| stgcn | deep | 2.879 | 3.344 | 3.914 | 3.379 | 3.306 |
+| stgcn_identity | deep | 2.994 | 3.584 | 4.401 | 3.660 | 3.570 |
+| stgcn_random_matched | deep | 2.940 | 3.418 | 3.996 | 3.451 | 3.375 |
+| stid | deep | 2.800 | 3.166 | 3.535 | 3.167 | 3.107 |
+| stid_compact | deep | 2.851 | 3.212 | 3.606 | 3.223 | 3.157 |
+| stid_mask | deep | 2.807 | 3.173 | 3.548 | 3.176 | 3.117 |
+
+### pems-bay (MAE, mean over seeds)
+
+| method | family | 15 min | 30 min | 60 min | avg (15/30/60) | all 12 |
+|---|---|---|---|---|---|---|
+| hist_avg | simple | 2.632 | 2.631 | 2.629 | 2.631 | 2.631 |
+| last_value | simple | 3.318 | 3.696 | 4.377 | 3.797 | 3.740 |
+| lightgbm | lightgbm | 1.400 | 1.817 | 2.227 | 1.815 | 1.756 |
+| lightgbm_neighbor | lightgbm | 1.396 | 1.811 | 2.220 | 1.809 | 1.749 |
+| dcrnn | deep | 1.370 | 1.709 | 2.051 | 1.710 | 1.661 |
+| dcrnn_identity | deep | 1.383 | 1.816 | 2.329 | 1.843 | 1.775 |
+| dcrnn_random_matched | deep | 1.413 | 1.762 | 2.118 | 1.764 | 1.710 |
+| dlinear | deep | 1.580 | 2.143 | 2.965 | 2.229 | 2.135 |
+| gwn_both | deep | 1.302 | 1.618 | 1.898 | 1.606 | 1.553 |
+| gwn_both_mask | deep | 1.303 | 1.614 | 1.890 | 1.602 | 1.550 |
+| gwn_identity | deep | 1.384 | 1.811 | 2.306 | 1.834 | 1.767 |
+| gwn_identity_mask | deep | 1.385 | 1.814 | 2.311 | 1.837 | 1.770 |
+| gwn_learned | deep | 1.321 | 1.639 | 1.914 | 1.625 | 1.572 |
+| gwn_learned_mask | deep | 1.316 | 1.627 | 1.899 | 1.614 | 1.561 |
+| gwn_none | deep | 1.386 | 1.814 | 2.311 | 1.837 | 1.770 |
+| gwn_none_mask | deep | 1.386 | 1.815 | 2.313 | 1.838 | 1.771 |
+| gwn_random | deep | 1.337 | 1.662 | 1.948 | 1.649 | 1.593 |
+| gwn_random_matched | deep | 1.335 | 1.656 | 1.939 | 1.643 | 1.588 |
+| gwn_random_matched_mask | deep | 1.346 | 1.667 | 1.935 | 1.649 | 1.596 |
+| gwn_rewire10 | deep | 1.320 | 1.640 | 1.935 | 1.631 | 1.577 |
+| gwn_rewire25 | deep | 1.321 | 1.641 | 1.932 | 1.631 | 1.577 |
+| gwn_rewire50 | deep | 1.329 | 1.649 | 1.939 | 1.639 | 1.584 |
+| gwn_road | deep | 1.322 | 1.652 | 1.960 | 1.644 | 1.589 |
+| gwn_road_mask | deep | 1.326 | 1.649 | 1.938 | 1.638 | 1.584 |
+| lstm | deep | 1.386 | 1.815 | 2.314 | 1.838 | 1.771 |
+| lstm_mask | deep | 1.389 | 1.820 | 2.320 | 1.843 | 1.776 |
+| stgcn | deep | 1.352 | 1.717 | 2.094 | 1.721 | 1.662 |
+| stgcn_identity | deep | 1.392 | 1.826 | 2.334 | 1.851 | 1.784 |
+| stgcn_random_matched | deep | 1.373 | 1.750 | 2.150 | 1.758 | 1.695 |
+| stid | deep | 1.312 | 1.629 | 1.906 | 1.616 | 1.563 |
+| stid_compact | deep | 1.349 | 1.681 | 1.984 | 1.671 | 1.613 |
+| stid_mask | deep | 1.325 | 1.645 | 1.923 | 1.631 | 1.578 |
+
+wrote /local/scratch/yxu90/GitHub/ml_project/results_v2/tables/main_results.csv
+12-09 14:02:53 analysis.py
+[metr-la] last_value: 1 seed file(s) analysed
+[metr-la] hist_avg: 1 seed file(s) analysed
+[metr-la] lightgbm: 1 seed file(s) analysed
+[metr-la] lightgbm_neighbor: 1 seed file(s) analysed
+[metr-la] lstm: 3 seed file(s) analysed
+[metr-la] dlinear: 3 seed file(s) analysed
+[metr-la] stid: 3 seed file(s) analysed
+[metr-la] stgcn: 3 seed file(s) analysed
+[metr-la] gwn_road: 3 seed file(s) analysed
+[metr-la] dcrnn: 3 seed file(s) analysed
+[metr-la] gwn_learned: 3 seed file(s) analysed
+[metr-la] gwn_both: 3 seed file(s) analysed
+[metr-la] gwn_random: 3 seed file(s) analysed
+[metr-la] gwn_none: 3 seed file(s) analysed
+[metr-la] gwn_random_matched: 3 seed file(s) analysed
+[metr-la] gwn_identity: 3 seed file(s) analysed
+[metr-la] stid_compact: 3 seed file(s) analysed
+[metr-la] gwn_both_mask: 3 seed file(s) analysed
+[metr-la] gwn_road_mask: 3 seed file(s) analysed
+[metr-la] gwn_none_mask: 3 seed file(s) analysed
+[metr-la] stid_mask: 3 seed file(s) analysed
+[metr-la] lstm_mask: 3 seed file(s) analysed
+[metr-la] gwn_random_matched_mask: 3 seed file(s) analysed
+[metr-la] gwn_learned_mask: 3 seed file(s) analysed
+[metr-la] gwn_identity_mask: 3 seed file(s) analysed
+[metr-la] gwn_rewire10: 3 seed file(s) analysed
+[metr-la] gwn_rewire25: 3 seed file(s) analysed
+[metr-la] gwn_rewire50: 3 seed file(s) analysed
+[metr-la] stgcn_random_matched: 3 seed file(s) analysed
+[metr-la] stgcn_identity: 3 seed file(s) analysed
+[metr-la] dcrnn_random_matched: 3 seed file(s) analysed
+[metr-la] dcrnn_identity: 3 seed file(s) analysed
+[pems-bay] last_value: 1 seed file(s) analysed
+[pems-bay] hist_avg: 1 seed file(s) analysed
+[pems-bay] lightgbm: 1 seed file(s) analysed
+[pems-bay] lightgbm_neighbor: 1 seed file(s) analysed
+[pems-bay] lstm: 3 seed file(s) analysed
+[pems-bay] dlinear: 3 seed file(s) analysed
+[pems-bay] stid: 3 seed file(s) analysed
+[pems-bay] stgcn: 3 seed file(s) analysed
+[pems-bay] gwn_road: 3 seed file(s) analysed
+[pems-bay] dcrnn: 3 seed file(s) analysed
+[pems-bay] gwn_learned: 3 seed file(s) analysed
+[pems-bay] gwn_both: 3 seed file(s) analysed
+[pems-bay] gwn_random: 3 seed file(s) analysed
+[pems-bay] gwn_none: 3 seed file(s) analysed
+[pems-bay] gwn_random_matched: 3 seed file(s) analysed
+[pems-bay] gwn_identity: 3 seed file(s) analysed
+[pems-bay] stid_compact: 3 seed file(s) analysed
+[pems-bay] gwn_both_mask: 3 seed file(s) analysed
+[pems-bay] gwn_road_mask: 3 seed file(s) analysed
+[pems-bay] gwn_none_mask: 3 seed file(s) analysed
+[pems-bay] stid_mask: 3 seed file(s) analysed
+[pems-bay] lstm_mask: 3 seed file(s) analysed
+[pems-bay] gwn_random_matched_mask: 3 seed file(s) analysed
+[pems-bay] gwn_learned_mask: 3 seed file(s) analysed
+[pems-bay] gwn_identity_mask: 3 seed file(s) analysed
+[pems-bay] gwn_rewire10: 3 seed file(s) analysed
+[pems-bay] gwn_rewire25: 3 seed file(s) analysed
+[pems-bay] gwn_rewire50: 3 seed file(s) analysed
+[pems-bay] stgcn_random_matched: 3 seed file(s) analysed
+[pems-bay] stgcn_identity: 3 seed file(s) analysed
+[pems-bay] dcrnn_random_matched: 3 seed file(s) analysed
+[pems-bay] dcrnn_identity: 3 seed file(s) analysed
+12-09 14:10:51 significance.py
+[metr-la]             gwn_both vs stid                 all        -2.86% [ -3.56,  -2.20] p=6e-07 days A better 0.96
+[metr-la]             gwn_both vs stid                 congested -13.64% [-15.43, -11.74] p=1.2e-07 days A better 1.00
+[metr-la]             gwn_both vs stid                 free       +3.37% [ +2.49,  +4.44] p=2.4e-07 days A better 0.04
+[metr-la]             gwn_both vs gwn_road             all        -2.04% [ -2.27,  -1.78] p=1.2e-07 days A better 1.00
+[metr-la]             gwn_both vs gwn_road             congested  -3.01% [ -3.78,  -2.15] p=0.0016 days A better 0.88
+[metr-la]             gwn_both vs gwn_road             free       -1.77% [ -2.30,  -1.33] p=6e-07 days A better 0.96
+[metr-la]          gwn_learned vs gwn_road             all        -1.00% [ -1.47,  -0.52] p=0.00024 days A better 0.83
+[metr-la]          gwn_learned vs gwn_road             congested  +1.89% [ +0.68,  +3.12] p=0.0065 days A better 0.25
+[metr-la]          gwn_learned vs gwn_road             free       -2.95% [ -3.57,  -2.42] p=1.2e-07 days A better 1.00
+[metr-la]             gwn_road vs gwn_random_matched   all        -2.08% [ -2.45,  -1.68] p=3.6e-07 days A better 0.96
+[metr-la]             gwn_road vs gwn_random_matched   congested  -6.37% [ -7.14,  -5.62] p=1.2e-07 days A better 1.00
+[metr-la]             gwn_road vs gwn_random_matched   free       +0.08% [ -0.52,  +0.67] p=0.68 days A better 0.46
+[metr-la]             gwn_road vs gwn_identity         all       -12.75% [-13.85, -11.45] p=1.2e-07 days A better 1.00
+[metr-la]             gwn_road vs gwn_identity         congested -21.05% [-22.82, -19.16] p=1.2e-07 days A better 1.00
+[metr-la]             gwn_road vs gwn_identity         free       -8.25% [ -9.42,  -6.84] p=1.2e-07 days A better 1.00
+[metr-la]   gwn_random_matched vs gwn_identity         all       -10.90% [-11.99,  -9.67] p=1.2e-07 days A better 1.00
+[metr-la]   gwn_random_matched vs gwn_identity         congested -15.69% [-17.34, -13.86] p=1.2e-07 days A better 1.00
+[metr-la]   gwn_random_matched vs gwn_identity         free       -8.32% [ -9.51,  -7.10] p=1.2e-07 days A better 1.00
+[metr-la]          gwn_learned vs gwn_identity         all       -13.62% [-14.81, -12.36] p=1.2e-07 days A better 1.00
+[metr-la]          gwn_learned vs gwn_identity         congested -19.56% [-21.41, -17.61] p=1.2e-07 days A better 1.00
+[metr-la]          gwn_learned vs gwn_identity         free      -10.96% [-12.25,  -9.67] p=1.2e-07 days A better 1.00
+[metr-la]         gwn_identity vs gwn_none             all        -0.28% [ -0.39,  -0.17] p=0.00011 days A better 0.83
+[metr-la]         gwn_identity vs gwn_none             congested  +0.30% [ -0.00,  +0.64] p=0.046 days A better 0.33
+[metr-la]         gwn_identity vs gwn_none             free       -0.55% [ -0.66,  -0.43] p=2.4e-07 days A better 0.96
+[metr-la]         gwn_identity vs stid                 all       +13.65% [+12.10, +15.18] p=1.2e-07 days A better 0.00
+[metr-la]         gwn_identity vs stid                 congested +12.78% [ +9.36, +16.36] p=8.3e-06 days A better 0.12
+[metr-la]         gwn_identity vs stid                 free      +14.70% [+12.47, +16.93] p=1.2e-07 days A better 0.00
+[metr-la]                 stid vs stid_compact         all        -1.56% [ -1.95,  -1.18] p=1.6e-05 days A better 0.96
+[metr-la]                 stid vs stid_compact         congested  +0.77% [ -0.17,  +1.64] p=0.16 days A better 0.33
+[metr-la]                 stid vs stid_compact         free       -3.56% [ -3.99,  -3.16] p=1.2e-07 days A better 1.00
+[metr-la]        gwn_both_mask vs gwn_both             all        -0.96% [ -1.34,  -0.62] p=1e-05 days A better 0.88
+[metr-la]        gwn_both_mask vs gwn_both             congested  -2.66% [ -3.63,  -1.79] p=1.2e-06 days A better 0.92
+[metr-la]        gwn_both_mask vs gwn_both             free       +0.11% [ -0.29,  +0.50] p=0.88 days A better 0.46
+[metr-la]        gwn_road_mask vs gwn_road             all        -2.22% [ -2.71,  -1.79] p=1.2e-07 days A better 1.00
+[metr-la]        gwn_road_mask vs gwn_road             congested  -1.95% [ -2.93,  -1.10] p=0.0012 days A better 0.75
+[metr-la]        gwn_road_mask vs gwn_road             free       -2.54% [ -3.30,  -1.83] p=6e-07 days A better 0.92
+[metr-la]                dcrnn vs stid                 all        +0.92% [ +0.09,  +1.76] p=0.039 days A better 0.33
+[metr-la]                dcrnn vs stid                 congested  -6.12% [ -8.43,  -3.60] p=0.00021 days A better 0.83
+[metr-la]                dcrnn vs stid                 free       +4.86% [ +3.37,  +6.58] p=2.4e-07 days A better 0.04
+[metr-la]             gwn_road vs gwn_rewire10         all        -0.47% [ -0.67,  -0.24] p=0.0014 days A better 0.79
+[metr-la]             gwn_road vs gwn_rewire10         congested  +0.87% [ +0.34,  +1.47] p=0.0053 days A better 0.29
+[metr-la]             gwn_road vs gwn_rewire10         free       -1.08% [ -1.53,  -0.68] p=2.5e-05 days A better 0.79
+[metr-la]             gwn_road vs gwn_rewire25         all        -1.10% [ -1.33,  -0.88] p=2.4e-07 days A better 0.96
+[metr-la]             gwn_road vs gwn_rewire25         congested  -2.04% [ -2.83,  -1.26] p=1.6e-05 days A better 0.88
+[metr-la]             gwn_road vs gwn_rewire25         free       -0.69% [ -1.18,  -0.24] p=0.0096 days A better 0.71
+[metr-la]             gwn_road vs gwn_rewire50         all        -2.06% [ -2.35,  -1.75] p=6e-07 days A better 0.92
+[metr-la]             gwn_road vs gwn_rewire50         congested  -3.16% [ -3.93,  -2.41] p=2.4e-07 days A better 0.96
+[metr-la]             gwn_road vs gwn_rewire50         free       -1.65% [ -2.16,  -1.13] p=0.00037 days A better 0.83
+[metr-la]                stgcn vs stgcn_random_matched all        -2.02% [ -2.30,  -1.73] p=1.2e-07 days A better 1.00
+[metr-la]                stgcn vs stgcn_random_matched congested  -4.17% [ -4.98,  -3.27] p=2.4e-07 days A better 0.96
+[metr-la]                stgcn vs stgcn_random_matched free       -1.18% [ -1.64,  -0.74] p=4.4e-05 days A better 0.88
+[metr-la]                stgcn vs stgcn_identity       all        -7.39% [ -8.29,  -6.28] p=1.2e-07 days A better 1.00
+[metr-la]                stgcn vs stgcn_identity       congested -10.54% [-12.44,  -8.37] p=3e-06 days A better 0.92
+[metr-la]                stgcn vs stgcn_identity       free       -5.67% [ -6.37,  -4.89] p=1.2e-07 days A better 1.00
+[metr-la] stgcn_random_matched vs stgcn_identity       all        -5.47% [ -6.40,  -4.40] p=1.2e-06 days A better 0.96
+[metr-la] stgcn_random_matched vs stgcn_identity       congested  -6.65% [ -8.63,  -4.58] p=0.00096 days A better 0.75
+[metr-la] stgcn_random_matched vs stgcn_identity       free       -4.54% [ -5.21,  -3.81] p=3.6e-07 days A better 0.96
+[metr-la]                dcrnn vs dcrnn_random_matched all        -2.36% [ -2.77,  -1.94] p=1.7e-06 days A better 0.92
+[metr-la]                dcrnn vs dcrnn_random_matched congested  -4.92% [ -5.88,  -3.89] p=3.6e-07 days A better 0.96
+[metr-la]                dcrnn vs dcrnn_random_matched free       -1.00% [ -1.61,  -0.28] p=0.0087 days A better 0.71
+[metr-la]                dcrnn vs dcrnn_identity       all       -11.44% [-12.54, -10.16] p=1.2e-07 days A better 1.00
+[metr-la]                dcrnn vs dcrnn_identity       congested -14.32% [-16.36, -12.24] p=1.2e-07 days A better 1.00
+[metr-la]                dcrnn vs dcrnn_identity       free      -10.76% [-11.92,  -9.52] p=2.4e-07 days A better 0.96
+[metr-la] dcrnn_random_matched vs dcrnn_identity       all        -9.30% [-10.28,  -8.16] p=1.2e-07 days A better 1.00
+[metr-la] dcrnn_random_matched vs dcrnn_identity       congested  -9.89% [-11.68,  -7.81] p=8.3e-06 days A better 0.83
+[metr-la] dcrnn_random_matched vs dcrnn_identity       free       -9.86% [-10.88,  -8.80] p=1.2e-07 days A better 1.00
+[pems-bay]             gwn_both vs stid                 all        -0.64% [ -1.68,  +0.19] p=0.16 days A better 0.65
+[pems-bay]             gwn_both vs stid                 congested  -4.47% [ -6.07,  -2.82] p=0.00015 days A better 0.76
+[pems-bay]             gwn_both vs stid                 free       +0.25% [ -1.34,  +1.40] p=0.026 days A better 0.27
+[pems-bay]             gwn_both vs gwn_road             all        -2.27% [ -2.73,  -1.77] p=4.5e-09 days A better 0.95
+[pems-bay]             gwn_both vs gwn_road             congested  -3.10% [ -4.67,  -1.36] p=0.002 days A better 0.76
+[pems-bay]             gwn_both vs gwn_road             free       -1.96% [ -2.38,  -1.46] p=4.7e-08 days A better 0.92
+[pems-bay]          gwn_learned vs gwn_road             all        -1.11% [ -1.54,  -0.68] p=2e-05 days A better 0.86
+[pems-bay]          gwn_learned vs gwn_road             congested  -2.11% [ -3.32,  -0.94] p=0.014 days A better 0.70
+[pems-bay]          gwn_learned vs gwn_road             free       -0.75% [ -1.30,  -0.21] p=0.0039 days A better 0.73
+[pems-bay]             gwn_road vs gwn_random_matched   all        +0.11% [ -0.16,  +0.39] p=0.92 days A better 0.54
+[pems-bay]             gwn_road vs gwn_random_matched   congested  +1.11% [ +0.22,  +1.92] p=0.67 days A better 0.43
+[pems-bay]             gwn_road vs gwn_random_matched   free       -0.13% [ -0.48,  +0.21] p=0.25 days A better 0.57
+[pems-bay]             gwn_road vs gwn_identity         all       -10.05% [-11.47,  -8.31] p=7.8e-09 days A better 0.95
+[pems-bay]             gwn_road vs gwn_identity         congested -21.43% [-23.46, -19.16] p=6.5e-07 days A better 0.89
+[pems-bay]             gwn_road vs gwn_identity         free       -5.81% [ -7.06,  -4.17] p=6.3e-08 days A better 0.95
+[pems-bay]   gwn_random_matched vs gwn_identity         all       -10.15% [-11.50,  -8.43] p=3.7e-09 days A better 0.92
+[pems-bay]   gwn_random_matched vs gwn_identity         congested -22.29% [-24.29, -20.05] p=0.00033 days A better 0.73
+[pems-bay]   gwn_random_matched vs gwn_identity         free       -5.69% [ -6.84,  -4.40] p=1.6e-08 days A better 0.95
+[pems-bay]          gwn_learned vs gwn_identity         all       -11.05% [-12.38,  -9.34] p=8e-10 days A better 0.97
+[pems-bay]          gwn_learned vs gwn_identity         congested -23.09% [-24.96, -21.03] p=9.3e-09 days A better 0.84
+[pems-bay]          gwn_learned vs gwn_identity         free       -6.52% [ -7.80,  -5.06] p=1.1e-08 days A better 0.95
+[pems-bay]         gwn_identity vs gwn_none             all        -0.18% [ -0.26,  -0.11] p=2.6e-05 days A better 0.81
+[pems-bay]         gwn_identity vs gwn_none             congested  -0.13% [ -0.40,  +0.10] p=0.088 days A better 0.57
+[pems-bay]         gwn_identity vs gwn_none             free       -0.18% [ -0.27,  -0.10] p=0.00031 days A better 0.70
+[pems-bay]         gwn_identity vs stid                 all       +13.03% [+10.35, +15.37] p=3.5e-08 days A better 0.05
+[pems-bay]         gwn_identity vs stid                 congested +25.48% [+22.07, +28.88] p=5.1e-05 days A better 0.19
+[pems-bay]         gwn_identity vs stid                 free       +8.57% [ +5.52, +10.84] p=8.3e-08 days A better 0.03
+[pems-bay]                 stid vs stid_compact         all        -3.07% [ -3.30,  -2.83] p=1.5e-11 days A better 1.00
+[pems-bay]                 stid vs stid_compact         congested  -3.62% [ -4.30,  -2.88] p=0.0024 days A better 0.86
+[pems-bay]                 stid vs stid_compact         free       -3.37% [ -3.61,  -3.14] p=1.5e-11 days A better 1.00
+[pems-bay]        gwn_both_mask vs gwn_both             all        -0.22% [ -0.47,  +0.03] p=0.32 days A better 0.51
+[pems-bay]        gwn_both_mask vs gwn_both             congested  +0.30% [ -0.64,  +1.23] p=0.08 days A better 0.35
+[pems-bay]        gwn_both_mask vs gwn_both             free       -0.61% [ -0.98,  -0.27] p=0.003 days A better 0.70
+[pems-bay]        gwn_road_mask vs gwn_road             all        -0.34% [ -0.63,  +0.09] p=0.00023 days A better 0.81
+[pems-bay]        gwn_road_mask vs gwn_road             congested  +0.03% [ -0.62,  +0.89] p=0.94 days A better 0.59
+[pems-bay]        gwn_road_mask vs gwn_road             free       -0.41% [ -0.80,  +0.20] p=5e-06 days A better 0.84
+[pems-bay]                dcrnn vs stid                 all        +6.24% [ +5.26,  +6.97] p=9.3e-09 days A better 0.03
+[pems-bay]                dcrnn vs stid                 congested  +6.81% [ +5.24,  +8.37] p=0.00014 days A better 0.16
+[pems-bay]                dcrnn vs stid                 free       +6.18% [ +4.77,  +7.24] p=4.7e-08 days A better 0.03
+[pems-bay]             gwn_road vs gwn_rewire10         all        +0.82% [ +0.64,  +0.99] p=1.6e-08 days A better 0.11
+[pems-bay]             gwn_road vs gwn_rewire10         congested  +1.09% [ +0.53,  +1.61] p=0.32 days A better 0.30
+[pems-bay]             gwn_road vs gwn_rewire10         free       +0.57% [ +0.40,  +0.74] p=1.1e-08 days A better 0.11
+[pems-bay]             gwn_road vs gwn_rewire25         all        +0.79% [ +0.52,  +1.02] p=8.2e-06 days A better 0.22
+[pems-bay]             gwn_road vs gwn_rewire25         congested  +1.07% [ -0.00,  +1.89] p=0.47 days A better 0.27
+[pems-bay]             gwn_road vs gwn_rewire25         free       +0.70% [ +0.44,  +0.92] p=1.3e-05 days A better 0.08
+[pems-bay]             gwn_road vs gwn_rewire50         all        +0.35% [ +0.10,  +0.60] p=0.0083 days A better 0.30
+[pems-bay]             gwn_road vs gwn_rewire50         congested  -0.11% [ -1.10,  +0.75] p=0.33 days A better 0.62
+[pems-bay]             gwn_road vs gwn_rewire50         free       +0.52% [ +0.27,  +0.81] p=3.1e-05 days A better 0.16
+[pems-bay]                stgcn vs stgcn_random_matched all        -1.98% [ -2.36,  -1.56] p=4e-08 days A better 0.89
+[pems-bay]                stgcn vs stgcn_random_matched congested  -3.64% [ -4.79,  -2.43] p=0.044 days A better 0.76
+[pems-bay]                stgcn vs stgcn_random_matched free       -1.66% [ -2.05,  -1.28] p=3.6e-10 days A better 0.95
+[pems-bay]                stgcn vs stgcn_identity       all        -6.83% [ -7.94,  -5.57] p=1.1e-07 days A better 0.86
+[pems-bay]                stgcn vs stgcn_identity       congested -14.36% [-16.19, -12.19] p=0.046 days A better 0.70
+[pems-bay]                stgcn vs stgcn_identity       free       -3.94% [ -4.76,  -3.08] p=6.5e-09 days A better 0.95
+[pems-bay] stgcn_random_matched vs stgcn_identity       all        -4.95% [ -5.85,  -3.91] p=1.2e-06 days A better 0.81
+[pems-bay] stgcn_random_matched vs stgcn_identity       congested -11.12% [-12.56,  -9.47] p=0.08 days A better 0.70
+[pems-bay] stgcn_random_matched vs stgcn_identity       free       -2.32% [ -3.12,  -1.37] p=6.5e-07 days A better 0.92
+[pems-bay]                dcrnn vs dcrnn_random_matched all        -2.88% [ -3.29,  -2.42] p=6.5e-09 days A better 0.92
+[pems-bay]                dcrnn vs dcrnn_random_matched congested  -4.27% [ -5.10,  -3.29] p=0.11 days A better 0.76
+[pems-bay]                dcrnn vs dcrnn_random_matched free       -2.36% [ -2.78,  -1.94] p=2e-10 days A better 0.97
+[pems-bay]                dcrnn vs dcrnn_identity       all        -6.41% [ -7.86,  -4.67] p=1.6e-05 days A better 0.70
+[pems-bay]                dcrnn vs dcrnn_identity       congested -13.05% [-14.91, -10.91] p=0.0056 days A better 0.76
+[pems-bay]                dcrnn vs dcrnn_identity       free       -3.72% [ -5.13,  -1.89] p=3.4e-05 days A better 0.70
+[pems-bay] dcrnn_random_matched vs dcrnn_identity       all        -3.63% [ -4.76,  -2.13] p=5.6e-05 days A better 0.70
+[pems-bay] dcrnn_random_matched vs dcrnn_identity       congested  -9.17% [-10.60,  -7.56] p=0.00012 days A better 0.81
+[pems-bay] dcrnn_random_matched vs dcrnn_identity       free       -1.40% [ -2.55,  +0.21] p=0.0006 days A better 0.68
+wrote 132 rows -> /local/scratch/yxu90/GitHub/ml_project/results_v2/tables/significance.csv
+12-09 14:14:03 summary.py
+wrote /local/scratch/yxu90/GitHub/ml_project/results_v2/RESULTS.md
+wrote report/tables/main_results.tex
+wrote report/tables/graph_ablation.tex
+wrote report/tables/datasets.tex
+wrote report/tables/robustness.tex
+wrote report/tables/significance.tex
+wrote report/tables/graph_controls.tex
+12-09 14:14:04 post-processing done
