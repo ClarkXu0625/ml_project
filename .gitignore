@@ -52,8 +52,8 @@ Spotlight演示/
 *.synctex.gz
 *.toc
 
-# Final report: separate git repo synced with Overleaf (see report/README.md)
-/report/
+# Final report: separate git repo synced with Overleaf (see coursework/report/README.md)
+/coursework/report/
 
 # Follow-up study (code/run_followup.py): same policy as results/
 results_v2/ckpt/

@@ -1,7 +1,7 @@
 """Explanatory figures for slides 1-5 (real METR-LA data; illustrations, not results).
 
-Run from code/:  ../.venv/bin/python ../presentation/make_figs.py
-Writes PNGs to presentation/figs/.
+Run from code/:  ../.venv/bin/python ../coursework/presentation/make_figs.py
+Writes PNGs to coursework/presentation/figs/.
 """
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.collections import LineCollection
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "code"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "code"))
 from datasets import TrafficData                       # noqa: E402
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "figs")

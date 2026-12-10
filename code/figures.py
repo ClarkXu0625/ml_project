@@ -43,7 +43,7 @@ GREEN = "#2E8B57"
 RED = "#B6403A"
 LIGHT = "#E8EFF8"
 
-# Slide-deck palette (presentation/build_deck.js THEME), so the report figures
+# Slide-deck palette (coursework/presentation/build_deck.js THEME), so the report figures
 # and the slides use the same colours: amber = graph-based models, teal =
 # graph-free models, grey = baselines and the no-neighbour control, purple =
 # random-graph control, red = congestion / historical-average reference.

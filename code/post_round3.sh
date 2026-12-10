@@ -14,5 +14,5 @@ for step in aggregate.py analysis.py significance.py summary.py; do
   echo "$(date '+%m-%d %H:%M:%S') $step" >> "$LOG"
   $PY $step >> "$LOG" 2>&1 || echo "[FAIL] $step" | tee -a "$LOG"
 done
-$PY ../report/scripts/make_tables.py >> "$LOG" 2>&1 || echo "[FAIL] make_tables.py" | tee -a "$LOG"
+$PY ../coursework/report/scripts/make_tables.py >> "$LOG" 2>&1 || echo "[FAIL] make_tables.py" | tee -a "$LOG"
 echo "$(date '+%m-%d %H:%M:%S') post-processing done" | tee -a "$LOG"

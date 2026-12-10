@@ -27,11 +27,17 @@ code/                    all experiment code (run from this directory)
   aggregate.py           per-run CSV -> mean/std tables
   analysis.py            conditional error analysis (traffic state, time, day type)
   robustness.py          input-masking robustness of trained models (no retraining)
+  run_followup.py        multi-GPU runner for the full results_v2 matrix (resumable)
+  post_followup.sh       post-processing for results_v2 (robustness ... significance)
+  significance.py        paired day-level bootstrap + Wilcoxon tests between methods
+  graph_diagnostics.py   overlap of learned adjacencies with the road graph
+  threshold_sensitivity.py  traffic-state results under other threshold choices
+  robust_significance.py    paired tests of mask-trained models under 50% input removal
   figures.py             all report figures + markdown/CSV tables
   summary.py             results/tables/*.csv -> results/RESULTS.md
 data/raw/                downloaded CSVs, adjacency pickles, sensor locations
 data/processed/          cache built by preprocess.py
-results/
+results/ (original study; results_v2/ has the same structure)
   ckpt/                  best checkpoint per run
   logs/                  per-epoch history (json, per run .out.txt) + queue log
   preds/                 test predictions (fp16) for analysis/figures
@@ -78,66 +84,37 @@ only. Split: chronological 70/10/20 over the window starts.
 | graph-free | LSTM, DLinear, STID | no explicit spatial information |
 | graph-based | STGCN, DCRNN, Graph WaveNet | road graph in the model |
 
-Graph WaveNet is additionally re-trained with five graph sources (`--graph-mode`):
+Graph WaveNet is additionally re-trained with several graph sources (`--graph-mode`):
 `road` (fixed road graph), `learned` (only the self-learned adaptive adjacency),
 `both` (road + adaptive, the published model), `random` (fixed random graph with
-the road graph's density), `none` (graph convolution switched off).
+the road graph's density), `random_matched` (random graph with the road graph's
+edge count and weights), `rewire10/25/50` (road graph with 10/25/50% of its edges
+moved at random), `identity` (same layers as road, each sensor sees only itself)
+and `none` (graph convolution switched off). STGCN and DCRNN accept
+`random_matched`, `identity` and `rewireXX`. `--train-mask-max 0.5` trains with
+randomly masked inputs.
 
 ## Reproducing
 
-```powershell
-# 1. environment (Python 3.13 + CUDA 12.8 wheels)
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install --index-url https://download.pytorch.org/whl/cu128 torch
-.\.venv\Scripts\python.exe -m pip install numpy pandas scikit-learn lightgbm matplotlib seaborn psutil
-
-# 2. raw data (~167 MB, MD5-checked) and the processed cache
-cd code
-..\.venv\Scripts\python.exe get_data.py
-..\.venv\Scripts\python.exe preprocess.py
-
-# 3. non-neural baselines
-..\.venv\Scripts\python.exe baselines.py --dataset metr-la --variants all
-..\.venv\Scripts\python.exe baselines.py --dataset pems-bay --variants all
-
-# 4. deep models (single run)
-..\.venv\Scripts\python.exe train.py --dataset metr-la --model gwn --graph-mode both --seed 1 --epochs 60 --save-preds
-
-# 5. the full matrix used for the results (skips runs that already finished;
-#    --jobs 1 is fastest on 8 GB of VRAM, see the note below)
-..\.venv\Scripts\python.exe run_parallel.py --jobs 1 --num-threads 8
-
-# 6. tables and figures
-..\.venv\Scripts\python.exe aggregate.py
-..\.venv\Scripts\python.exe analysis.py
-..\.venv\Scripts\python.exe robustness.py
-..\.venv\Scripts\python.exe figures.py
-..\.venv\Scripts\python.exe summary.py
-```
-
-`run_parallel.py` can be killed and restarted at any point: a run counts as done
-only when both its checkpoint and its JSON log exist. `status.py` prints how many
-jobs are finished, whether a training process is actually alive, and the last
-epoch written to disk.
-
-On an 8 GB card, running two training jobs concurrently is *slower* than one at a
-time (measured: 17 s/epoch alone vs 26 s/epoch with two, plus intermittent VRAM
-pressure at ~2.5 GB per job). Use `--jobs 1` and let it run.
+See the top-level `README.md` for the full command sequence that rebuilds
+`results_v2/` (the results used in the report). In short: `get_data.py`,
+`preprocess.py`, `baselines.py`, then `run_followup.py` (all 168 deep-model runs,
+multi-GPU, resumable), `post_followup.sh` (robustness, aggregation, analysis,
+figures, significance), and the two extra analyses `threshold_sensitivity.py` and
+`robust_significance.py`. Set `TRAFFIC_RESULTS=../results_v2` for scripts run by hand.
 
 Training recipe (identical for every deep model): Adam, lr 1e-3,
-ReduceLROnPlateau (factor 0.5, patience 4), batch 64, at most 60 epochs
-(Graph WaveNet ablation: 2 seeds), early stopping on validation masked MAE with
-patience 10, masked L1 loss. Seeds are 1/2/3 for the main table except DCRNN:
-2 seeds on METR-LA and 1 on PEMS-BAY (it runs at ~2 min/epoch on the 325-sensor
-graph and is the most expensive baseline). The ablation uses seeds 1/2.
-DCRNN runs in fp32 (bf16 autocast is slower for its step-by-step cells); the
-convolutional models use bf16 autocast.
+ReduceLROnPlateau (factor 0.5, patience 4), batch 64, gradient clipping 5, masked
+L1 loss, early stopping on validation masked MAE (patience 10) within at most 200
+epochs, 3 seeds. DCRNN runs in fp32; the other models use bf16 autocast.
+
+The original single-pass study (`results/`, 60-epoch cap, fewer seeds) was run
+with `run_parallel.py` on one RTX 4060 Ti; it is kept for reference only.
 
 ## Deviations from the published recipes (honest list)
 
-* Epoch budget capped at 60 with early stopping instead of the 100 epochs used
-  by the original Graph WaveNet/DCRNN papers, to fit the compute budget; all
-  models are treated identically.
+* Epoch budget capped at 200 with early stopping (patience 10); every run
+  stopped early. (The original study in `results/` used a cap of 60.)
 * Graph WaveNet uses 32/32/64/128 channels (residual/dilation/skip/end) instead
   of 32/32/256/512 to keep the single-GPU run time reasonable.
 * DCRNN is trained without scheduled-sampling annealing (fixed teacher-forcing
@@ -148,7 +125,7 @@ convolutional models use bf16 autocast.
 * LightGBM is a single model pooled over sensors with per-sensor descriptor
   features (mean, std, free-flow reference, sensor id), not one model per sensor.
 
-## Environment used
+## Environment used (original study)
 
 Windows 11, i7-12700K, 32 GB RAM, RTX 4060 Ti 8 GB, PyTorch 2.11.0+cu128,
 Python 3.13.
